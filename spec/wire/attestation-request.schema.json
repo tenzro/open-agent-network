@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/attestation-request.schema.json",
+  "title": "OAN Mesh AttestationRequest",
+  "description": "Signed claim from a publisher submitting a blob to a Mesh node. Defined by TNIP-003 §4.2.",
+  "type": "object",
+  "required": [
+    "publisher_did",
+    "blob_hash",
+    "blob_size_bytes",
+    "retention_horizon",
+    "replication_factor",
+    "proof_scheme",
+    "payment_proof",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "publisher_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "blob_hash": {
+      "type": "string",
+      "description": "Multibase-encoded SHA-256 (minimum) or BLAKE3 of the blob."
+    },
+    "blob_size_bytes": {"type": "integer", "minimum": 0},
+    "retention_horizon": {
+      "type": "string",
+      "description": "ISO 8601 duration or 'perpetual'."
+    },
+    "replication_factor": {"type": "integer", "minimum": 1, "default": 3},
+    "proof_scheme": {"type": "string"},
+    "payment_proof": {
+      "type": "object",
+      "required": ["protocol", "reference"],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": ["ap2", "x402", "mpp", "acp", "direct"]
+        },
+        "reference": {
+          "type": "object",
+          "description": "Protocol-specific payment reference. See integrations/payments.md."
+        },
+        "amount": {
+          "type": "object",
+          "properties": {
+            "unit": {"type": "string"},
+            "amount": {"type": "string"}
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Application-level metadata. Indexable by Discover.",
+      "additionalProperties": true
+    },
+    "nonce": {"type": "string"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

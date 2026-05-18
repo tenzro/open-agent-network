@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/discover-response.schema.json",
+  "title": "OAN Discover Response",
+  "description": "Signed response from an OAN Discover index. Defined by TNIP-004 §4.3. Canonical serialization is JCS (RFC 8785) over the response with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "index_did",
+    "corpus_root_at_query",
+    "results",
+    "signed_at",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "index_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "corpus_root_at_query": {
+      "type": "string",
+      "description": "Snapshot of corpus root at query time. Multibase-encoded."
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "did", "excerpt", "citations"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+          "agent_card_uri": {"type": "string", "format": "uri"},
+          "excerpt": {"type": "string", "maxLength": 1024},
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "uri"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "agent_card",
+                    "skill_manifest",
+                    "mesh_node_card",
+                    "validation_record",
+                    "registry_manifest",
+                    "provider_card"
+                  ]
+                },
+                "uri": {"type": "string", "format": "uri"},
+                "skill_id": {"type": "string"},
+                "version": {"type": "string"}
+              }
+            }
+          },
+          "pricing_summary": {
+            "type": "object",
+            "properties": {
+              "unit": {"type": "string"},
+              "estimated": {"type": "string"}
+            }
+          },
+          "validation_summary": {
+            "type": "object",
+            "properties": {
+              "recent_records": {"type": "integer", "minimum": 0},
+              "modes": {
+                "type": "array",
+                "items": {"type": "string", "enum": ["tee-attested", "zk-proven", "optimistic", "restaked"]}
+              },
+              "success_rate": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          },
+          "merkle_proof": {
+            "type": "string",
+            "description": "Inclusion proof against `corpus_root_at_query`. MUST be present iff the query specified `verifiability=merkle`."
+          },
+          "relaxation": {
+            "type": "object",
+            "description": "If the index relaxed any filters, the relaxed set MUST be declared here per TNIP-004 §4.6.",
+            "properties": {
+              "relaxed_filters": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "signed_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

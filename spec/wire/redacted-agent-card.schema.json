@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/redacted-agent-card.schema.json",
+  "title": "OAN RedactedAgentCard",
+  "description": "Selective-disclosure presentation of an AgentCard. Defined by TNIP-010 §4.3. Verifiable against the original issuer signing key without revealing redacted fields. Two underlying mechanisms: SD-JWT VC and BBS+ derived proofs.",
+  "type": "object",
+  "required": [
+    "did",
+    "version",
+    "issued_at",
+    "expires_at",
+    "disclosed_fields",
+    "disclosure_mechanism",
+    "disclosure_proof"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "disclosed_fields": {
+      "type": "object",
+      "description": "The subset of AgentCard fields the presenter has chosen to reveal. Each property name MUST correspond to a top-level AgentCard field name; the value follows the AgentCard schema for that field.",
+      "additionalProperties": true
+    },
+    "disclosure_mechanism": {
+      "type": "string",
+      "enum": ["sd-jwt-vc", "bbs-derived-proof"]
+    },
+    "disclosure_proof": {
+      "oneOf": [
+        {
+          "title": "SD-JWT KB-JWT",
+          "type": "string",
+          "description": "Compact-serialized SD-JWT with selective disclosures and key-binding JWT."
+        },
+        {
+          "title": "BBS+ Derived Proof",
+          "type": "object",
+          "required": ["type", "proofValue", "verificationMethod", "created"],
+          "properties": {
+            "type": {"type": "string", "const": "DataIntegrityProof"},
+            "cryptosuite": {"type": "string", "examples": ["bbs-2023"]},
+            "verificationMethod": {"type": "string"},
+            "proofValue": {"type": "string"},
+            "created": {"type": "string", "format": "date-time"},
+            "nonce": {"type": "string"},
+            "domain": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "issuer_signature_method": {
+      "type": "string",
+      "description": "Reference to the verification method on the original AgentCard's `verification_methods` array."
+    },
+    "audience": {
+      "type": "string",
+      "description": "Optional audience binding (verifier DID/URL) for replay protection."
+    },
+    "nonce": {"type": "string"}
+  }
+}

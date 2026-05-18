@@ -1,0 +1,20 @@
+[package]
+name = "oan-mesh-prover"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Reference proof-of-data-possession (PDP) demo for OAN Mesh (TNIP-003)."
+repository = "https://github.com/tenzro/open-agent-network"
+authors = ["Tenzro Foundation Editorial Board <standards@tenzro.foundation>"]
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+anyhow = "1"
+
+[[bin]]
+name = "oan-mesh-prover"
+path = "src/main.rs"

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/feed-entry.schema.json",
+  "title": "OAN FeedEntry",
+  "description": "Append-only-log entry for OAN Federation. Defined by TNIP-006 §4.3. The original publisher's `entry_signature` MUST be preserved byte-for-byte across federation; registries add their own `feed_signature` envelope without altering the entry payload.",
+  "type": "object",
+  "required": [
+    "seq",
+    "op",
+    "entry_kind",
+    "entry_id",
+    "published_at",
+    "feed_signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonically increasing sequence number per registry."
+    },
+    "op": {
+      "type": "string",
+      "enum": ["insert", "update", "remove"]
+    },
+    "entry_kind": {
+      "type": "string",
+      "enum": [
+        "agent_card",
+        "skill_manifest",
+        "mesh_node_card",
+        "index_card",
+        "validation_record",
+        "registry_manifest",
+        "provider_card",
+        "mirror_policy_document",
+        "registry_attestation"
+      ]
+    },
+    "entry_id": {
+      "type": "string",
+      "description": "Canonical identifier of the entry (DID for AgentCards, NIA-tuple for skills, record_id for ValidationRecords, etc.)."
+    },
+    "entry_version": {
+      "oneOf": [
+        {"type": "integer", "minimum": 1},
+        {"type": "string", "description": "Semver for skill manifests."}
+      ],
+      "description": "REQUIRED iff op ∈ {insert, update}."
+    },
+    "entry_hash": {
+      "type": "string",
+      "description": "Multibase-encoded content hash of the entry payload. REQUIRED iff op ∈ {insert, update}."
+    },
+    "entry_signature": {
+      "type": "object",
+      "description": "Original publisher signature on the entry. Preserved byte-for-byte across federation. REQUIRED iff op ∈ {insert, update}.",
+      "required": ["type", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    },
+    "entry_payload": {
+      "description": "Optional inline payload of the entry. If absent, subscribers MUST fetch via the publisher's authoritative source per TNIP-001."
+    },
+    "revocation_evidence": {
+      "type": "object",
+      "description": "REQUIRED iff op = remove. Signed evidence of revocation by the original publisher (publisher revocation per TNIP-001 §4.5) OR by a data subject (subject redaction per gap-analysis-2026-05 M3).",
+      "required": ["initiator", "type", "verificationMethod", "proofValue"],
+      "properties": {
+        "initiator": {
+          "type": "string",
+          "enum": ["publisher", "subject", "regulator"],
+          "description": "Who initiated the removal. `subject`/`regulator` indicates a data-subject or regulatory redaction; receivers MUST honor even if publisher disagrees."
+        },
+        "subject_did": {
+          "type": "string",
+          "description": "Required when initiator=subject. The DID of the data subject."
+        },
+        "reason_code": {"type": "string"},
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    },
+    "published_at": {"type": "string", "format": "date-time"},
+    "feed_signature": {
+      "type": "object",
+      "description": "Registry's signature over the FeedEntry envelope. Distinct from entry_signature; never replaces it.",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"op": {"const": "insert"}}, "required": ["op"]},
+      "then": {"required": ["entry_version", "entry_hash", "entry_signature"]}
+    },
+    {
+      "if": {"properties": {"op": {"const": "update"}}, "required": ["op"]},
+      "then": {"required": ["entry_version", "entry_hash", "entry_signature"]}
+    },
+    {
+      "if": {"properties": {"op": {"const": "remove"}}, "required": ["op"]},
+      "then": {"required": ["revocation_evidence"]}
+    }
+  ]
+}

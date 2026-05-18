@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/registry-manifest.schema.json",
+  "title": "OAN RegistryManifest",
+  "description": "Self-descriptor of a federation-participating registry. Defined by TNIP-006 §4.1. Canonical serialization is JCS (RFC 8785) over the manifest with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "registry_did",
+    "version",
+    "corpus_root",
+    "corpus_size",
+    "feed_endpoint",
+    "feed_format",
+    "pull_endpoint",
+    "inclusion_criteria",
+    "mirror_policy",
+    "entry_kinds",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "registry_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "corpus_root": {"type": "string"},
+    "corpus_size": {"type": "integer", "minimum": 0},
+    "feed_endpoint": {"type": "string", "format": "uri"},
+    "feed_format": {
+      "type": "string",
+      "enum": ["json-seq", "protobuf-stream", "ndjson"]
+    },
+    "pull_endpoint": {"type": "string", "format": "uri"},
+    "push_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional. Omitted means pull-only registry."
+    },
+    "inclusion_criteria": {
+      "oneOf": [
+        {"type": "string", "format": "uri"},
+        {"type": "object", "additionalProperties": true}
+      ]
+    },
+    "mirror_policy": {
+      "oneOf": [
+        {"type": "string", "format": "uri"},
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "blocklist_uri": {
+              "type": "string",
+              "format": "uri",
+              "description": "Optional pointer to a federable blocklist document. See gap-analysis-2026-05 M10."
+            },
+            "license_filter": {
+              "type": "array",
+              "items": {"type": "string", "description": "SPDX identifiers accepted."}
+            },
+            "reason_codes": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        }
+      ]
+    },
+    "entry_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "agent_card",
+          "skill_manifest",
+          "mesh_node_card",
+          "index_card",
+          "validation_record",
+          "registry_manifest",
+          "provider_card",
+          "mirror_policy_document",
+          "registry_attestation"
+        ]
+      }
+    },
+    "issued_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

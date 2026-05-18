@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/ucan-payload.schema.json",
+  "title": "OAN UCAN Payload",
+  "description": "JWT payload for UCAN 1.0 tokens used in OAN per TNIP-011. The token is a standard JWT (RFC 7519) signed with Ed25519 (RECOMMENDED) or ES256.",
+  "type": "object",
+  "required": ["iss", "aud", "exp", "att", "ucv"],
+  "additionalProperties": true,
+  "properties": {
+    "iss": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "description": "Issuer DID."
+    },
+    "aud": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "description": "Audience DID."
+    },
+    "exp": {"type": "integer", "description": "Expiration in unix seconds."},
+    "nbf": {"type": "integer", "description": "Not-before in unix seconds."},
+    "nnc": {"type": "string", "description": "Nonce for replay protection."},
+    "ucv": {
+      "type": "string",
+      "description": "UCAN spec version (e.g., '1.0.0')."
+    },
+    "att": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Attenuated capabilities granted by this token.",
+      "items": {
+        "type": "object",
+        "required": ["with", "can"],
+        "properties": {
+          "with": {
+            "type": "string",
+            "description": "Resource URI. OAN resources use the `oan://` scheme per TNIP-011 §4.2."
+          },
+          "can": {
+            "type": "string",
+            "description": "Ability token (e.g., `read`, `write`, `invoke`, `delegate`, `revoke`)."
+          },
+          "nb": {
+            "type": "object",
+            "description": "Caveats further restricting use. See TNIP-011 §4.3.",
+            "additionalProperties": true,
+            "properties": {
+              "max_uses": {"type": "integer", "minimum": 1},
+              "max_amount": {
+                "type": "object",
+                "required": ["unit", "amount"],
+                "properties": {
+                  "unit": {"type": "string"},
+                  "amount": {"type": "string"}
+                }
+              },
+              "chain": {"type": "string"},
+              "region": {"type": "string"},
+              "audience": {"type": "string"},
+              "status_list_uri": {"type": "string", "format": "uri"},
+              "revocation_registry": {
+                "type": "object",
+                "properties": {
+                  "chain": {"type": "string"},
+                  "address": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prf": {
+      "type": "array",
+      "description": "Proof chain: array of UCAN URIs or inline JWT-encoded predecessor tokens.",
+      "items": {"type": "string"}
+    },
+    "fct": {
+      "type": "array",
+      "description": "Optional facts (assertions made by the issuer that are not capabilities).",
+      "items": {"type": "object"}
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/handle-root-card.schema.json",
+  "title": "OAN HandleRootCard",
+  "description": "Self-descriptor of a federation-rooted handle operator. Defined by TNIP-007 §4.5. Published at https://<federation-root-id>/.well-known/tn/handle-root.json. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "root_id",
+    "operator_did",
+    "lookup_endpoint",
+    "inclusion_criteria",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "root_id": {
+      "type": "string",
+      "description": "Federation root identifier; matches the `@<root>` portion of handles served. Lowercase ASCII or IDN A-label."
+    },
+    "operator_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "lookup_endpoint": {"type": "string", "format": "uri"},
+    "bulk_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional bulk-snapshot endpoint for federation mirroring per TNIP-006."
+    },
+    "dispute_endpoint": {"type": "string", "format": "uri"},
+    "inclusion_criteria": {
+      "oneOf": [
+        {"type": "string", "format": "uri"},
+        {"type": "object", "additionalProperties": true}
+      ]
+    },
+    "supported_lookup_methods": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["http-get", "ohttp", "webfinger"]},
+      "description": "OHTTP wrapping per RFC 9458 is RECOMMENDED for query privacy."
+    },
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/provider-card.schema.json",
+  "title": "OAN ProviderCard",
+  "description": "Self-descriptor of a compute / inference provider. Defined by TNIP-008. Published at /.well-known/tn/provider-card.json (HTTP-resolvable DIDs) or at the location defined by the DID method. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "did",
+    "version",
+    "issued_at",
+    "expires_at",
+    "models",
+    "capacity",
+    "pricing",
+    "attestation_modes",
+    "transport_endpoints",
+    "payments",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["model_id", "model_format", "license", "modalities"],
+        "properties": {
+          "model_id": {"type": "string"},
+          "model_hash": {"type": "string"},
+          "model_format": {
+            "type": "string",
+            "enum": ["gguf", "safetensors", "onnx", "mlx", "tensorrt", "vllm-config", "proprietary"]
+          },
+          "license": {"type": "string", "description": "SPDX identifier or 'proprietary'."},
+          "modalities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["text", "vision", "audio", "video", "forecast", "embedding"]
+            }
+          },
+          "max_context_tokens": {"type": "integer", "minimum": 1},
+          "quantization": {"type": "string"},
+          "tool_use_class": {
+            "type": "string",
+            "enum": ["none", "function-calling", "computer-use", "code-interpreter"]
+          },
+          "eval_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["benchmark"],
+              "properties": {
+                "benchmark": {"type": "string"},
+                "score": {"type": "string"},
+                "evidence_uri": {"type": "string", "format": "uri"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "required": ["accelerator_class", "accelerator_count"],
+      "properties": {
+        "accelerator_class": {
+          "type": "string",
+          "examples": [
+            "cpu",
+            "gpu-consumer",
+            "gpu-datacenter",
+            "gpu-h100",
+            "gpu-h200",
+            "gpu-b200",
+            "gpu-mi300x",
+            "tpu",
+            "tee-cpu",
+            "tee-gpu",
+            "npu-edge"
+          ]
+        },
+        "accelerator_count": {"type": "integer", "minimum": 1},
+        "max_qps": {"type": "number", "minimum": 0},
+        "max_concurrent_sessions": {"type": "integer", "minimum": 0},
+        "max_batch": {"type": "integer", "minimum": 1}
+      }
+    },
+    "pricing": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["model_id", "unit"],
+        "properties": {
+          "model_id": {"type": "string"},
+          "unit": {"type": "string"},
+          "chain": {"type": "string", "description": "CAIP-2 chain id."},
+          "input_token_price": {"type": "string"},
+          "output_token_price": {"type": "string"},
+          "cached_token_price": {"type": "string"},
+          "image_token_price": {"type": "string"},
+          "audio_second_price": {"type": "string"},
+          "video_second_price": {"type": "string"},
+          "embedding_price": {"type": "string"},
+          "gpu_hour_price": {"type": "string"},
+          "tier": {"type": "string", "enum": ["free", "standard", "priority", "dedicated"]},
+          "latency_tier": {"type": "string", "enum": ["best-effort", "interactive", "realtime"]},
+          "batch_discount": {"type": "string"}
+        }
+      }
+    },
+    "latency_slas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model_id"],
+        "properties": {
+          "model_id": {"type": "string"},
+          "p50_ms": {"type": "integer", "minimum": 0},
+          "p99_ms": {"type": "integer", "minimum": 0},
+          "ttft_ms": {"type": "integer", "minimum": 0},
+          "availability_pct": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["region_id"],
+        "properties": {
+          "region_id": {"type": "string"},
+          "endpoint": {"type": "string", "format": "uri"},
+          "data_residency": {"type": "string", "enum": ["local", "regional", "global"]}
+        }
+      }
+    },
+    "attestation_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["none", "tee-attested", "zk-proven", "optimistic", "restaked"]
+      }
+    },
+    "inference_locality": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["edge", "private-cloud", "public-cloud"]}
+    },
+    "transport_endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["protocol", "url"],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": ["openai-compat", "anthropic-messages", "mcp", "a2a", "grpc", "native"]
+          },
+          "url": {"type": "string", "format": "uri"},
+          "streaming": {"type": "boolean", "default": true},
+          "auth": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["bearer", "signed-request", "payment-proof", "none"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "payments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Reuses the AgentCard `payments` array format per TNIP-001 schema.",
+      "items": {
+        "type": "object",
+        "required": ["protocol", "endpoint"],
+        "properties": {
+          "protocol": {"type": "string", "enum": ["ap2", "x402", "mpp", "acp", "direct"]},
+          "endpoint": {"type": "string", "format": "uri"},
+          "currency": {"type": "string"},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

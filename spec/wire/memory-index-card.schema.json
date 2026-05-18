@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/memory-index-card.schema.json",
+  "title": "OAN MemoryIndexCard",
+  "description": "Self-descriptor of a memory index. Defined by TNIP-009 §4.4. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "did",
+    "version",
+    "query_endpoint",
+    "embedding_models",
+    "kinds_indexed",
+    "controllers_indexed",
+    "inclusion_criteria",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "query_endpoint": {"type": "string", "format": "uri"},
+    "embedding_models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["embedding_model", "dim"],
+        "properties": {
+          "embedding_model": {"type": "string"},
+          "dim": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "kinds_indexed": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["episodic", "semantic", "procedural", "scratchpad"]
+      }
+    },
+    "controllers_indexed": {
+      "type": "array",
+      "minItems": 1,
+      "description": "['*'] for open indexes, or explicit list of controller DIDs.",
+      "items": {"type": "string"}
+    },
+    "inclusion_criteria": {
+      "oneOf": [
+        {"type": "string", "format": "uri"},
+        {"type": "object", "additionalProperties": true}
+      ]
+    },
+    "supported_filters": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "pricing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit", "price_per_query"],
+        "properties": {
+          "unit": {"type": "string"},
+          "price_per_query": {"type": "string"}
+        }
+      }
+    },
+    "payment_endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["protocol", "endpoint"],
+        "properties": {
+          "protocol": {"type": "string", "enum": ["ap2", "x402", "mpp", "acp", "direct"]},
+          "endpoint": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

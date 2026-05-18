@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/handle-resolution.schema.json",
+  "title": "OAN HandleResolution",
+  "description": "Response envelope for a handle lookup. Defined by TNIP-007 §4.5. Returned by federation-root lookup endpoints; analogous structures are returned by DNS-rooted (TXT/SVCB-derived) and on-chain-rooted resolvers, mediated client-side. Canonical serialization is JCS (RFC 8785) over the response with the `signature` field removed.",
+  "type": "object",
+  "required": ["handle", "did", "issued_at"],
+  "additionalProperties": true,
+  "properties": {
+    "handle": {
+      "type": "string",
+      "description": "The fully-qualified handle as resolved (e.g., `acme@dns`)."
+    },
+    "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "root": {
+      "type": "string",
+      "enum": ["dns", "chain", "federation"],
+      "description": "Resolution root used to produce this response."
+    },
+    "root_id": {
+      "type": "string",
+      "description": "Specific root identifier (e.g., `eip155:1` for chain, `bsky.social` for federation, `oan.org` for DNS-default)."
+    },
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Soft TTL hint for client-side caching; not authoritative across transfer events."
+    },
+    "agentcard_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional AgentCard URI hint. Authoritative resolution remains through TNIP-001."
+    },
+    "agentcard_cid": {
+      "type": "string",
+      "description": "Optional Mesh CID for the AgentCard (per TNIP-003)."
+    },
+    "transferred_from": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "description": "Set if this handle was recently transferred from another DID. Per TNIP-007 §4.7."
+    },
+    "transfer_evidence": {
+      "type": "object",
+      "description": "Signed evidence of transfer. REQUIRED when `transferred_from` is present.",
+      "properties": {
+        "old_signature": {"type": "object"},
+        "new_signature": {"type": "object"},
+        "effective_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "description": "Signature by the root operator (federation) or contract event signer (chain) or DNSSEC chain (DNS, mediated client-side).",
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

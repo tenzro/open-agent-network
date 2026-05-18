@@ -1,0 +1,29 @@
+[package]
+name = "oan-skills-validator"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Reference validator for OAN Skill manifests (TNIP-002)."
+repository = "https://github.com/tenzro/open-agent-network"
+authors = ["Tenzro Foundation Editorial Board <standards@tenzro.foundation>"]
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+jsonschema = "0.18"
+sha2 = "0.10"
+blake3 = "1"
+ed25519-dalek = "2"
+multibase = "0.9"
+hex = "0.4"
+anyhow = "1"
+walkdir = "2"
+tar = "0.4"
+semver = "1"
+
+[[bin]]
+name = "oan-skills-validator"
+path = "src/main.rs"

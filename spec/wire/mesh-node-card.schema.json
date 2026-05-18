@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/mesh-node-card.schema.json",
+  "title": "OAN MeshNodeCard",
+  "description": "Self-descriptor of a Mesh storage node. Defined by TNIP-003 OAN Mesh §4.1.",
+  "type": "object",
+  "required": [
+    "did",
+    "version",
+    "endpoints",
+    "proof_schemes",
+    "retention_horizons",
+    "payment_endpoints",
+    "pricing",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "endpoints": {
+      "type": "object",
+      "required": ["submit", "retrieve", "challenge"],
+      "properties": {
+        "submit": {"type": "string", "format": "uri"},
+        "retrieve": {"type": "string", "format": "uri"},
+        "challenge": {"type": "string", "format": "uri"}
+      }
+    },
+    "proof_schemes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "examples": ["pdp-v1", "por-redstuff-v1", "arweave-v1"]
+      }
+    },
+    "retention_horizons": {
+      "type": "array",
+      "minItems": 1,
+      "description": "ISO 8601 durations or the string 'perpetual'.",
+      "items": {"type": "string"}
+    },
+    "payment_endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["protocol", "endpoint"],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": ["ap2", "x402", "mpp", "acp", "direct"]
+          },
+          "endpoint": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "pricing": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Per-byte, per-retention-horizon pricing schedule.",
+      "items": {
+        "type": "object",
+        "required": ["unit", "horizon", "price_per_byte"],
+        "properties": {
+          "unit": {"type": "string", "description": "e.g. 'usdc:1e-6'."},
+          "horizon": {"type": "string"},
+          "price_per_byte": {"type": "string", "description": "Decimal string in the unit's smallest denomination."}
+        }
+      }
+    },
+    "operator_domain": {
+      "type": "string",
+      "description": "Logical operator domain identifier; used to evaluate independent-domain replication."
+    },
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

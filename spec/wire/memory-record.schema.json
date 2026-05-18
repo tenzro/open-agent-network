@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/memory-record.schema.json",
+  "title": "OAN MemoryRecord",
+  "description": "Single memory item. Defined by TNIP-009 §4.1. Canonical serialization is JCS (RFC 8785) over the record with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "controller_did",
+    "kind",
+    "scope",
+    "created_at",
+    "body_ref",
+    "body_hash",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "record_id": {"type": "string"},
+    "controller_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "agent_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "kind": {
+      "type": "string",
+      "enum": ["episodic", "semantic", "procedural", "scratchpad"]
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["private", "shared", "public"]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "retention_policy": {
+      "type": "string",
+      "enum": ["keep", "summarize-then-discard", "decay", "redact-after"]
+    },
+    "body_ref": {
+      "type": "string",
+      "description": "Mesh CID, https URL, or data: URI for inline small payloads."
+    },
+    "body_size_bytes": {"type": "integer", "minimum": 0},
+    "body_hash": {
+      "type": "string",
+      "description": "Multibase-encoded SHA-256 or BLAKE3."
+    },
+    "body_encryption": {
+      "type": "object",
+      "properties": {
+        "suite": {"type": "string", "examples": ["XChaCha20-Poly1305", "AES-256-GCM"]},
+        "key_ref": {"type": "string", "description": "Reference to wrapped key per TNIP-011 (Auth)."}
+      }
+    },
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "embeddings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index_id", "embedding_model", "dim", "vector_id"],
+        "properties": {
+          "index_id": {"type": "string"},
+          "embedding_model": {"type": "string"},
+          "dim": {"type": "integer", "minimum": 1},
+          "vector_id": {"type": "string"},
+          "space": {"type": "string", "enum": ["cosine", "dot", "l2"], "default": "cosine"}
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rel", "record_id"],
+        "properties": {
+          "rel": {"type": "string"},
+          "record_id": {"type": "string"}
+        }
+      }
+    },
+    "acl": {
+      "type": "array",
+      "description": "REQUIRED iff scope=shared. Capability strings: read, write, delegate, plus x-namespaced extensions.",
+      "items": {
+        "type": "object",
+        "required": ["did", "capabilities"],
+        "properties": {
+          "did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+          "capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["validation_record_id"],
+        "properties": {
+          "validation_record_id": {"type": "string"},
+          "registry_uri": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "extensions": {"type": "object"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"scope": {"const": "shared"}}, "required": ["scope"]},
+      "then": {"required": ["acl"]}
+    }
+  ]
+}

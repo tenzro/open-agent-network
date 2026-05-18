@@ -1,0 +1,26 @@
+[package]
+name = "oan-resolver-cli"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Reference CLI for resolving DIDs to AgentCards (TNIP-001 OAN Resolver)."
+repository = "https://github.com/tenzro/open-agent-network"
+authors = ["Tenzro Foundation Editorial Board <standards@tenzro.foundation>"]
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jsonschema = "0.18"
+ed25519-dalek = "2"
+multibase = "0.9"
+hex = "0.4"
+sha2 = "0.10"
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"], default-features = false }
+url = "2"
+anyhow = "1"
+
+[[bin]]
+name = "oan-resolver"
+path = "src/main.rs"

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/mesh-receipt.schema.json",
+  "title": "OAN MeshReceipt",
+  "description": "Signed binding of content hash, storage commitment, proof scheme, and node signature. Issued by a Mesh node in response to an AttestationRequest. Defined by TNIP-003 §4.3.",
+  "type": "object",
+  "required": [
+    "mesh_node_did",
+    "request_hash",
+    "blob_hash",
+    "storage_commitment",
+    "proof_endpoint",
+    "issued_at",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "mesh_node_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "request_hash": {
+      "type": "string",
+      "description": "Hash of the JCS-canonicalized AttestationRequest."
+    },
+    "blob_hash": {"type": "string"},
+    "storage_commitment": {
+      "type": "object",
+      "required": [
+        "start_time",
+        "end_time",
+        "replication_factor",
+        "proof_scheme"
+      ],
+      "properties": {
+        "start_time": {"type": "string", "format": "date-time"},
+        "end_time": {
+          "oneOf": [
+            {"type": "string", "format": "date-time"},
+            {"type": "string", "const": "perpetual"}
+          ]
+        },
+        "replication_factor": {"type": "integer", "minimum": 1},
+        "proof_scheme": {"type": "string"},
+        "operator_domains": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Independent operator domains across which the blob is replicated."
+        }
+      }
+    },
+    "proof_endpoint": {"type": "string", "format": "uri"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    }
+  }
+}

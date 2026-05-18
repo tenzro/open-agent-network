@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/validation-record.schema.json",
+  "title": "OAN ValidationRecord",
+  "description": "Verification record for agent work. Defined by TNIP-005. Four verification modes: tee-attested, zk-proven, optimistic, restaked. Canonical serialization is JCS (RFC 8785) over the record with the `validator_signature` field removed.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "agent_did",
+    "requester_did",
+    "work_hash",
+    "work_kind",
+    "transport_refs",
+    "mode",
+    "evidence",
+    "settlement",
+    "validator_did",
+    "validator_signature",
+    "issued_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Globally unique record id. RECOMMENDED: SHA-256 over JCS-canonicalized record sans validator_signature."
+    },
+    "agent_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "requester_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "work_hash": {"type": "string", "description": "Multibase-encoded hash of the work product."},
+    "work_kind": {
+      "type": "string",
+      "enum": [
+        "inference",
+        "settlement",
+        "skill_execution",
+        "mesh_storage",
+        "cross_chain_message",
+        "training_round",
+        "custom"
+      ]
+    },
+    "transport_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["protocol", "ref"],
+        "properties": {
+          "protocol": {"type": "string", "enum": ["mcp", "a2a", "http", "grpc"]},
+          "ref": {"type": "string", "description": "Protocol-specific message reference."}
+        }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["tee-attested", "zk-proven", "optimistic", "restaked"]
+    },
+    "evidence": {
+      "type": "object",
+      "oneOf": [
+        {
+          "title": "tee-attested evidence",
+          "required": [
+            "tee_provider",
+            "attestation",
+            "attestation_signature_chain",
+            "enclave_measurement",
+            "binding"
+          ],
+          "properties": {
+            "tee_provider": {
+              "type": "string",
+              "examples": ["intel-tdx", "amd-sev-snp", "aws-nitro", "nvidia-cc"]
+            },
+            "attestation": {"type": "string", "description": "Vendor-specific attestation document, base64url."},
+            "attestation_signature_chain": {
+              "type": "array",
+              "items": {"type": "string", "description": "X.509 cert in base64url."}
+            },
+            "enclave_measurement": {"type": "string"},
+            "binding": {"type": "string", "description": "Cryptographic binding to work_hash + transport_refs."}
+          }
+        },
+        {
+          "title": "zk-proven evidence",
+          "required": ["proof_system", "circuit_id", "proof_bytes", "public_inputs", "verifying_key_id"],
+          "properties": {
+            "proof_system": {
+              "type": "string",
+              "examples": ["plonky3-koalabear", "risc0", "ezkl", "noir", "sp1", "gnark"]
+            },
+            "circuit_id": {"type": "string"},
+            "proof_bytes": {"type": "string", "description": "Base64url."},
+            "public_inputs": {
+              "type": "array",
+              "items": {"type": "string", "description": "Base64url-encoded public input chunk."}
+            },
+            "verifying_key_id": {"type": "string"}
+          }
+        },
+        {
+          "title": "optimistic evidence",
+          "required": [
+            "dispute_window_seconds",
+            "posted_at",
+            "challenge_endpoint",
+            "bond_amount",
+            "arbitration_chain",
+            "arbitration_protocol"
+          ],
+          "properties": {
+            "dispute_window_seconds": {"type": "integer", "minimum": 1},
+            "posted_at": {"type": "string", "format": "date-time"},
+            "challenge_endpoint": {"type": "string", "format": "uri"},
+            "bond_amount": {
+              "type": "object",
+              "required": ["unit", "amount"],
+              "properties": {
+                "unit": {"type": "string"},
+                "amount": {"type": "string"}
+              }
+            },
+            "arbitration_chain": {"type": "string", "description": "CAIP-2 chain id."},
+            "arbitration_protocol": {"type": "string", "examples": ["bold-v1", "tenzro-dispute-v1"]}
+          }
+        },
+        {
+          "title": "restaked evidence",
+          "required": ["operator_set", "quorum_signatures", "quorum_threshold", "slashing_conditions"],
+          "properties": {
+            "operator_set": {"type": "string"},
+            "quorum_signatures": {"type": "string", "description": "BLS aggregate signature, base64url."},
+            "quorum_threshold": {"type": "string", "description": "e.g. '2/3'."},
+            "slashing_conditions": {"type": "string", "format": "uri"}
+          }
+        }
+      ]
+    },
+    "inference_evidence": {
+      "type": "object",
+      "description": "Optional evidence sub-fields for work_kind=inference per TNIP-008. Composes with `evidence`.",
+      "properties": {
+        "model_hash": {"type": "string"},
+        "prompt_hash": {"type": "string"},
+        "output_hash": {"type": "string"},
+        "tokens_in": {"type": "integer", "minimum": 0},
+        "tokens_out": {"type": "integer", "minimum": 0},
+        "kv_cache_root": {"type": "string"}
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "required": ["protocol", "reference"],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": ["ap2", "x402", "mpp", "acp", "direct"]
+        },
+        "reference": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Protocol-specific settlement reference. See integrations/payments.md."
+        },
+        "amount": {
+          "type": "object",
+          "properties": {
+            "unit": {"type": "string"},
+            "amount": {"type": "string"}
+          }
+        },
+        "chain": {"type": "string", "description": "CAIP-2 chain id of the settlement leg."}
+      }
+    },
+    "mesh_receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["receipt_uri"],
+        "properties": {
+          "receipt_uri": {"type": "string", "format": "uri"},
+          "blob_hash": {"type": "string"}
+        }
+      }
+    },
+    "c2pa_manifest_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional C2PA Content Credentials manifest. RECOMMENDED for work_kind=inference and work_kind=skill_execution. See gap-analysis-2026-05 M7."
+    },
+    "validator_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+    "validator_signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {"type": "string"},
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofValue": {"type": "string"}
+      }
+    },
+    "issued_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  }
+}

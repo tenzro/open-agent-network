@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/discover-query.schema.json",
+  "title": "OAN Discover Query",
+  "description": "A single query against an OAN Discover index. Defined by TNIP-004 §4.2. The query MAY be wrapped in OHTTP (RFC 9458) for query privacy when the IndexCard advertises `supports_oblivious_query: true`.",
+  "type": "object",
+  "required": ["query"],
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "Natural-language query string."
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "skill_categories": {"type": "array", "items": {"type": "string"}},
+        "payment_protocols": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["ap2", "x402", "mpp", "acp", "direct"]}
+        },
+        "license": {
+          "type": "array",
+          "items": {"type": "string", "description": "SPDX identifiers."}
+        },
+        "validation_modes": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["tee-attested", "zk-proven", "optimistic", "restaked"]}
+        },
+        "modalities": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["text", "vision", "audio", "video", "forecast", "embedding"]}
+        },
+        "max_price_quote": {
+          "type": "object",
+          "required": ["unit", "amount"],
+          "properties": {
+            "unit": {"type": "string"},
+            "amount": {"type": "string"}
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {"type": "string", "description": "ISO-3166 region or locality class."}
+        },
+        "compute": {
+          "type": "object",
+          "description": "Compute filter block per TNIP-008 (proposed). Used when querying for inference providers.",
+          "properties": {
+            "model_id": {"type": "string"},
+            "max_input_token_price": {
+              "type": "object",
+              "required": ["unit", "amount"],
+              "properties": {
+                "unit": {"type": "string"},
+                "amount": {"type": "string"}
+              }
+            },
+            "max_output_token_price": {
+              "type": "object",
+              "required": ["unit", "amount"],
+              "properties": {
+                "unit": {"type": "string"},
+                "amount": {"type": "string"}
+              }
+            },
+            "min_attestation_mode": {
+              "type": "string",
+              "enum": ["none", "tee-attested", "zk-proven"]
+            },
+            "max_p99_ms": {"type": "integer", "minimum": 1},
+            "min_context_tokens": {"type": "integer", "minimum": 1},
+            "regions": {"type": "array", "items": {"type": "string"}},
+            "inference_locality": {
+              "type": "array",
+              "items": {"type": "string", "enum": ["edge", "private-cloud", "public-cloud"]}
+            }
+          }
+        }
+      }
+    },
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 10},
+    "verifiability": {
+      "type": "string",
+      "enum": ["none", "signed", "merkle"],
+      "default": "signed"
+    },
+    "payment_proof": {
+      "type": "object",
+      "description": "Required if the index advertises non-zero per-query pricing.",
+      "additionalProperties": true
+    },
+    "extensions": {"type": "object"}
+  }
+}

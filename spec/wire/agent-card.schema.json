@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tenzro.network/spec/wire/agent-card.schema.json",
+  "title": "OAN AgentCard",
+  "description": "Signed JSON document advertising an agent's DID, public keys, transports, payment endpoints, skills, mesh pointers, validation references, and discovery hints. Defined by TNIP-001 OAN Resolver. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
+  "type": "object",
+  "required": [
+    "did",
+    "version",
+    "issued_at",
+    "expires_at",
+    "verification_methods",
+    "authentication",
+    "transports",
+    "signature"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "did": {
+      "type": "string",
+      "description": "The DID this AgentCard resolves.",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "maxLength": 512
+    },
+    "version": {
+      "type": "integer",
+      "description": "Monotonically increasing version of this card.",
+      "minimum": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp at which this card was signed."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp after which this card MUST be re-resolved."
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, this card supersedes prior versions with a revocation. Highest version wins per TNIP-001 §4.5."
+    },
+    "verification_methods": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Public keys per W3C DID Core.",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "controller"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": [
+              "Ed25519VerificationKey2020",
+              "JsonWebKey2020",
+              "EcdsaSecp256k1VerificationKey2019",
+              "Multikey"
+            ]
+          },
+          "controller": {"type": "string"},
+          "publicKeyMultibase": {"type": "string"},
+          "publicKeyJwk": {"type": "object"}
+        }
+      }
+    },
+    "authentication": {
+      "type": "array",
+      "minItems": 1,
+      "description": "References to verification methods authorized for signing.",
+      "items": {"type": "string"}
+    },
+    "assertion_method": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "key_agreement": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "transports": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Supported message transports (MCP, A2A endpoints).",
+      "items": {
+        "type": "object",
+        "required": ["protocol", "url"],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": ["mcp", "a2a", "http", "grpc", "ws"]
+          },
+          "url": {"type": "string", "format": "uri"},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "payments": {
+      "type": "array",
+      "description": "Supported payment endpoints.",
+      "items": {
+        "type": "object",
+        "required": ["protocol", "endpoint"],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": ["ap2", "x402", "mpp", "acp", "direct"]
+          },
+          "endpoint": {"type": "string", "format": "uri"},
+          "currency": {
+            "type": "string",
+            "description": "Unit identifier, e.g. 'usdc:1e-6', 'eth:1e-18', 'tnzo:1e-18'."
+          },
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "skills": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "description": "URI of the skill manifest set (per TNIP-002)."
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "manifest_uri"],
+            "properties": {
+              "name": {"type": "string"},
+              "version": {"type": "string"},
+              "manifest_uri": {"type": "string", "format": "uri"},
+              "body_hash": {"type": "string"}
+            }
+          }
+        }
+      ]
+    },
+    "mesh_pointers": {
+      "type": "array",
+      "description": "Mesh storage pointers (per TNIP-003).",
+      "items": {
+        "type": "object",
+        "required": ["hash"],
+        "properties": {
+          "hash": {"type": "string"},
+          "node_hint": {"type": "string"},
+          "retrieve_url": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "validation_refs": {
+      "type": "array",
+      "description": "References to ValidationRecord registries (per TNIP-005).",
+      "items": {
+        "type": "object",
+        "required": ["registry"],
+        "properties": {
+          "chain": {"type": "string"},
+          "registry": {"type": "string"},
+          "kind": {"type": "string"}
+        }
+      }
+    },
+    "also_known_as": {
+      "type": "array",
+      "description": "Other DIDs this AgentCard recognizes as identifying the same agent. Used for account migration per TNIP-001 §4.7.",
+      "items": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"}
+    },
+    "migrated_from": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "description": "Predecessor DID. When present, signature.coSigners MUST contain a co-signature from the predecessor key."
+    },
+    "migrated_to": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "description": "Successor DID. Set on a card being deprecated in favor of a new DID."
+    },
+    "audit_log": {
+      "type": "object",
+      "description": "Tamper-evident audit log per TNIP-001 §4.9. See gap-analysis-2026-05 M6.",
+      "required": ["endpoint", "format"],
+      "properties": {
+        "endpoint": {"type": "string", "format": "uri"},
+        "format": {"type": "string", "examples": ["rekor-v1", "ct-rfc6962", "aleph"]},
+        "retention": {"type": "string", "description": "ISO 8601 duration."}
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "description": "Bound Verifiable Credentials per TNIP-010 §4.2.",
+      "items": {
+        "type": "object",
+        "required": ["type", "format", "value", "issuer_did"],
+        "properties": {
+          "type": {"type": "string"},
+          "format": {
+            "type": "string",
+            "enum": ["vcdm-2.0-data-integrity", "sd-jwt-vc", "mso-mdoc", "jwt-vc"]
+          },
+          "value": {"type": "string", "description": "Credential payload or Mesh CID."},
+          "issuer_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+          "purpose": {"type": "string"},
+          "expires_at": {"type": "string", "format": "date-time"},
+          "status_list_2021_uri": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "capability_roots": {
+      "type": "array",
+      "description": "Standing UCAN delegations per TNIP-011 §4.5. Opt-in publication; sensitive grants SHOULD be omitted or selectively disclosed via TNIP-010.",
+      "items": {
+        "type": "object",
+        "required": ["resource", "delegated_to", "abilities", "ucan"],
+        "properties": {
+          "resource": {"type": "string"},
+          "delegated_to": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+          "abilities": {"type": "array", "items": {"type": "string"}},
+          "caveats": {"type": "object"},
+          "ucan": {"type": "string", "description": "JWT-encoded UCAN token."}
+        }
+      }
+    },
+    "memory": {
+      "type": "array",
+      "description": "Memory entry-points per TNIP-009 §4.5. Advisory; authoritative source is the MemoryIndexCard at index_uri.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "index_uri"],
+        "properties": {
+          "kind": {"type": "string", "enum": ["episodic", "semantic", "procedural", "scratchpad"]},
+          "index_uri": {"type": "string", "format": "uri"},
+          "controller_did": {"type": "string", "pattern": "^did:[a-z0-9]+:.+$"},
+          "scope_hint": {"type": "string", "enum": ["private", "shared", "public"]}
+        }
+      }
+    },
+    "handles": {
+      "type": "array",
+      "description": "Optional list of handles (TNIP-007) bound to this DID. Hints to clients; authoritative resolution is per TNIP-007 from a handle root, not from this card.",
+      "items": {
+        "type": "object",
+        "required": ["handle", "root"],
+        "properties": {
+          "handle": {"type": "string"},
+          "root": {
+            "type": "string",
+            "enum": ["dns", "chain", "federation"]
+          },
+          "primary": {"type": "boolean"}
+        }
+      }
+    },
+    "discover_hints": {
+      "type": "object",
+      "description": "Hints for indexers (per TNIP-004).",
+      "properties": {
+        "categories": {"type": "array", "items": {"type": "string"}},
+        "modalities": {"type": "array", "items": {"type": "string"}},
+        "summary": {"type": "string", "maxLength": 1024},
+        "languages": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Vendor-namespaced extensions. Loaders MUST preserve unknown extensions across re-publish."
+    },
+    "signature": {
+      "type": "object",
+      "required": ["type", "created", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Ed25519Signature2020", "JsonWebSignature2020", "DataIntegrityProof"]
+        },
+        "created": {"type": "string", "format": "date-time"},
+        "verificationMethod": {"type": "string"},
+        "proofPurpose": {"type": "string", "default": "authentication"},
+        "proofValue": {"type": "string"},
+        "cryptosuite": {"type": "string"},
+        "coSigners": {
+          "type": "array",
+          "description": "Additional signatures (e.g., predecessor key co-signature for migration per TNIP-001 §4.7).",
+          "items": {
+            "type": "object",
+            "required": ["verificationMethod", "proofValue"],
+            "properties": {
+              "type": {"type": "string"},
+              "verificationMethod": {"type": "string"},
+              "proofValue": {"type": "string"},
+              "purpose": {"type": "string", "examples": ["migration", "threshold-member"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}
