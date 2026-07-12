@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/index-card.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/index-card.schema.json",
   "title": "OAN Discover IndexCard",
   "description": "Self-descriptor of a Discover index. Defined by TNIP-004 §4.1. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
   "type": "object",

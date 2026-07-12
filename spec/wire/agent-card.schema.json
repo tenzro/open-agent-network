@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/agent-card.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/agent-card.schema.json",
   "title": "OAN AgentCard",
   "description": "Signed JSON document advertising an agent's DID, public keys, transports, payment endpoints, skills, mesh pointers, validation references, and discovery hints. Defined by TNIP-001 OAN Resolver. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
   "type": "object",

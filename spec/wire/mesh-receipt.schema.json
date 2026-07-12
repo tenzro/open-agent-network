@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/mesh-receipt.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/mesh-receipt.schema.json",
   "title": "OAN MeshReceipt",
   "description": "Signed binding of content hash, storage commitment, proof scheme, and node signature. Issued by a Mesh node in response to an AttestationRequest. Defined by TNIP-003 §4.3.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/registry-manifest.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/registry-manifest.schema.json",
   "title": "OAN RegistryManifest",
   "description": "Self-descriptor of a federation-participating registry. Defined by TNIP-006 §4.1. Canonical serialization is JCS (RFC 8785) over the manifest with the `signature` field removed.",
   "type": "object",

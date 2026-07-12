@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/mesh-node-card.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/mesh-node-card.schema.json",
   "title": "OAN MeshNodeCard",
   "description": "Self-descriptor of a Mesh storage node. Defined by TNIP-003 OAN Mesh §4.1.",
   "type": "object",

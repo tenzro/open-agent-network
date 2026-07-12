@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/skill-manifest.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/skill-manifest.schema.json",
   "title": "OAN Skill Manifest",
   "description": "JSON-Schema representation of SKILL.toml. Defined by TNIP-002 OAN Skills. The TOML manifest is parsed and validated against this schema as JSON. Implementations MUST refuse to load a manifest that does not validate.",
   "type": "object",

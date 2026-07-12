@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.network/spec/wire/discover-response.schema.json",
+  "$id": "https://tenzro.xyz/spec/wire/discover-response.schema.json",
   "title": "OAN Discover Response",
   "description": "Signed response from an OAN Discover index. Defined by TNIP-004 §4.3. Canonical serialization is JCS (RFC 8785) over the response with the `signature` field removed.",
   "type": "object",
