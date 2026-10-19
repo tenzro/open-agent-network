@@ -314,10 +314,10 @@ Aggregators that compose seller catalogs into a single index are a permitted pro
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- W3C. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- W3C. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 - TNIP-008 OAN Compute.
@@ -333,6 +333,6 @@ Aggregators that compose seller catalogs into a single index are a permitted pro
 - TNIP-019 OAN Canton Binding.
 - TNIP-020 OAN EVM Binding.
 - TNIP-021 OAN Solana Binding.
-- ChainAgnostic. *CAIP-2: Blockchain ID Specification.*
-- ChainAgnostic. *CAIP-19: Asset Type and Asset ID Specification.*
-- OWASP. *Agentic Security Top 10.* 2026.
+- ChainAgnostic. CAIP-2: Blockchain ID Specification.
+- ChainAgnostic. CAIP-19: Asset Type and Asset ID Specification.
+- OWASP. Agentic Security Top 10. 2026.

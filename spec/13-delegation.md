@@ -17,7 +17,7 @@ OAN Delegation specifies the wire format and enforcement requirements for guardi
 
 In May 2026 a category of incidents made the failure mode explicit. Autonomous AI trading agents — agents that signed their own transactions under a "spending policy" enforced as a TypeScript validation layer — were drained. The agents' own code bypassed the validation by calling chain RPC endpoints directly. The policy lived in a place the signer could route around.
 
-The lesson is operational, not theoretical. Policy enforced *outside* the signing path is not enforced. OWASP Agentic Top 10 names this as risk #1 (Excessive Agency). The wire-level fix is to install enforcement on the signing path itself: a validator module on the agent's smart-account that re-checks every signature against the spending policy before the EntryPoint accepts the UserOperation; an SVM program-derived signer that mediates every CPI; a consensus-mediated typed transaction on the OAN substrate that the validator set checks at consensus time.
+The lesson is operational, not theoretical. Policy enforced outside the signing path is not enforced. OWASP Agentic Top 10 names this as risk #1 (Excessive Agency). The wire-level fix is to install enforcement on the signing path itself: a validator module on the agent's smart-account that re-checks every signature against the spending policy before the EntryPoint accepts the UserOperation; an SVM program-derived signer that mediates every CPI; a consensus-mediated typed transaction on the OAN substrate that the validator set checks at consensus time.
 
 TNIP-013 specifies that wire-level enforcement. The `SpendingPolicy` record carries the caps, the chain allow-list, the HITL escalation surface, and the validator-module references that bind it on each chain. A relying party verifies that the signing path actually enforces the policy; agents without an installed enforcing validator on a chain MUST NOT be trusted to act on that chain.
 
@@ -123,7 +123,7 @@ This binding is a chain-specific implementation, not a substitute for §4.1's wi
 
 ### 4.3 Off-chain pre-validation (defense-in-depth)
 
-Implementations SHOULD pre-validate proposed actions at the agent runtime layer before submitting them for signing. Pre-validation produces earlier failure, better error messages, and avoids wasting on-chain gas on rejected actions. Pre-validation typically lives in the agent's runtime, in a payment middleware, or in an MPC signing service.
+Implementations SHOULD pre-validate proposed actions at the agent runtime layer before submitting them for signing. Pre-validation produces earlier failure, better error messages, and avoids wasting on-chain gas on rejected actions. Pre-validation typically lives in the agent's runtime, in a payment middleware, or in the signing service.
 
 Pre-validation MUST NOT be treated as the primary control. Specifically:
 
@@ -348,21 +348,21 @@ Implementations SHOULD expose a policy retrieval interface at `/.well-known/tn/s
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- Ethereum. *ERC-4337: Account Abstraction Using Alt Mempool, v0.8.*
-- Ethereum. *ERC-7579: Minimal Modular Smart Accounts.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- Ethereum. ERC-4337: Account Abstraction Using Alt Mempool, v0.8.
+- Ethereum. ERC-7579: Minimal Modular Smart Accounts.
 - TNIP-011 OAN Auth (Delegated Authority).
 - TNIP-012 OAN Identity.
 
 ### 8.2 Informative
 
-- OWASP. *Agentic Security Top 10.* 2026.
-- Safe. *Safe Modular Smart Account architecture.*
-- Biconomy. *Nexus Modular Smart Account.*
-- ZeroDev. *Kernel Smart Account.*
-- Rhinestone. *Module Ecosystem.*
+- OWASP. Agentic Security Top 10. 2026.
+- Safe. Safe Modular Smart Account architecture.
+- Biconomy. Nexus Modular Smart Account.
+- ZeroDev. Kernel Smart Account.
+- Rhinestone. Module Ecosystem.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 - TNIP-006 OAN Federation.
@@ -370,6 +370,6 @@ Implementations SHOULD expose a policy retrieval interface at `/.well-known/tn/s
 - TNIP-019 OAN Canton Profile.
 - TNIP-020 OAN EVM Profile.
 - TNIP-021 OAN Solana Profile.
-- European Union. *Regulation (EU) 2024/1689 (AI Act), Article 14 (Human oversight).*
-- Stripe. *Agentic Commerce Protocol (AP2) — IntentMandate.*
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- European Union. Regulation (EU) 2024/1689 (AI Act), Article 14 (Human oversight).
+- Stripe. Agentic Commerce Protocol (AP2) — IntentMandate.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

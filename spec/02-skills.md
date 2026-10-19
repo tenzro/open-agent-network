@@ -160,7 +160,7 @@ A conforming skill loader:
 - MUST refuse to load a skill whose license is not declared.
 - MUST refuse to execute a skill whose required `payments` are not satisfied by the calling agent's payment authorization.
 - MUST refuse to execute a skill whose required `transports` are not supported by the calling runtime.
-- MUST gate execution on the calling agent's delegation scope (per TNIP-001 AgentCard's authorization fields). A skill that requires capability *X* but the agent is not authorized for *X* MUST NOT execute.
+- MUST gate execution on the calling agent's delegation scope (per TNIP-001 AgentCard's authorization fields). A skill that requires capability X but the agent is not authorized for X MUST NOT execute.
 
 A skill MUST NOT execute as a side effect of being loaded. Loading is read-only; execution is gated.
 
@@ -212,17 +212,17 @@ The `extensions.<vendor>` namespace is the safety valve. Vendors who need vendor
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs.*
-- toml-lang.org. *TOML 1.0.0 Specification.*
-- W3C. *Verifiable Credentials Data Integrity 1.0.*
-- W3C. *Decentralized Identifiers (DIDs) v1.0.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs.
+- toml-lang.org. TOML 1.0.0 Specification.
+- W3C. Verifiable Credentials Data Integrity 1.0.
+- W3C. Decentralized Identifiers (DIDs) v1.0.
 - TNIP-001 OAN Resolver.
-- IETF. *Semantic Versioning 2.0.0* (semver.org).
-- SPDX. *SPDX License List.*
+- IETF. Semantic Versioning 2.0.0 (semver.org).
+- SPDX. SPDX License List.
 
 ### 8.2 Informative
 
-- Anthropic. *Agent Skills.* 2025.
-- Cursor. *Cursor Rules.*
-- GitHub. *Copilot Skills.*
-- Linux Foundation. *Model Context Protocol Specification.*
+- Anthropic. Agent Skills. 2025.
+- Cursor. Cursor Rules.
+- GitHub. Copilot Skills.
+- Linux Foundation. Model Context Protocol Specification.

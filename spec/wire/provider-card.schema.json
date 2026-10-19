@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/provider-card.schema.json",
+  "$id": "https://tenzro.com/spec/wire/provider-card.schema.json",
   "title": "OAN ProviderCard",
   "description": "Self-descriptor of a compute / inference provider. Defined by TNIP-008. Published at /.well-known/tn/provider-card.json (HTTP-resolvable DIDs) or at the location defined by the DID method. Canonical serialization is JCS (RFC 8785) over the card with the `signature` field removed.",
   "type": "object",

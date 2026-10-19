@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/validation-record.schema.json",
+  "$id": "https://tenzro.com/spec/wire/validation-record.schema.json",
   "title": "OAN ValidationRecord",
   "description": "Verification record for agent work. Defined by TNIP-005. Four verification modes: tee-attested, zk-proven, optimistic, restaked. Canonical serialization is JCS (RFC 8785) over the record with the `validator_signature` field removed.",
   "type": "object",

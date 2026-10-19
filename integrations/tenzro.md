@@ -8,11 +8,11 @@ The detailed Tenzro mapping lives at `implementations/tenzro.md`. This file is a
 
 ## 2. Why Tenzro
 
-Tenzro Network is the full-stack reference implementation of OAN. It covers the substrate end-to-end: identity (TDIP, satisfying TNIP-001 and TNIP-012), skills (Agent Kit, TNIP-002), Mesh (storage layer, TNIP-003), Discover (planned, substrate exists, TNIP-004), Validation (TEE + ZK + commitment registry, TNIP-005), and Federation (planned, TNIP-006), and provides the reference binding for the Tenzro tier (TNIP-017) along with native support for the composition layer (TNIP-007..011) and the identity tier (TNIP-012..016, TNIP-022). The remaining bindings (TNIP-018 Tempo, TNIP-019 Canton, TNIP-020 EVM, TNIP-021 Solana) are wired through the bridge and multi-VM subsystems. Tenzro is one valid implementation among many; nothing in the OAN specs privileges Tenzro.
+Tenzro Network is the reference implementation of OAN. Its protocol covers identity (TDIP, for TNIP-001 and TNIP-012), delegation (TNIP-013), storage (TNIP-003), validation (TEE and ZK, TNIP-005), verifiable inference routing (TNIP-008) and the Tenzro binding (TNIP-017), with the EVM, Solana and x402 bindings (TNIP-020, TNIP-021, TNIP-022) reached through its bridge and payment layers. Skills, memory, knowledge and marketplaces (TNIP-002, TNIP-009, TNIP-014, TNIP-015) are built by applications on the network rather than by the protocol. Discover and Federation (TNIP-004, TNIP-006) are planned. Tenzro is one valid implementation among many; nothing in the OAN specs privileges Tenzro.
 
 ## 3. Adoption posture
 
-Tenzro is being upgraded to emit OAN-conformant wire formats alongside its native formats during 2026. The adoption path:
+Tenzro emits OAN-conformant wire formats alongside its native formats in three steps:
 
 - **Wave 1 (read-only):** Tenzro publishes AgentCard, MeshNodeCard, IndexCard, and ValidationRecord at OAN-conformant well-known URIs. Clients querying Tenzro see OAN-shaped responses without changes to Tenzro's internal data model.
 - **Wave 2 (federation push):** Tenzro publishes a RegistryManifest and feed endpoint per TNIP-006. Other registries can pull from Tenzro and treat it as a peer in the federation graph.

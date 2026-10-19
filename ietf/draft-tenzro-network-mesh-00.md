@@ -19,7 +19,7 @@ author:
     ins: Tenzro Foundation Editorial Board
     name: Tenzro Foundation Editorial Board
     organization: Tenzro Foundation
-    email: standards@tenzro.xyz
+    email: standards@tenzro.com
 normative:
   RFC2119:
   RFC8174:

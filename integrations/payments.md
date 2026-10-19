@@ -39,7 +39,7 @@ AP2 has three mandate types: IntentMandate, CartMandate, PaymentMandate. The OAN
 - A Mesh AttestationRequest's `payment_proof` for AP2 references the CartMandate hash that authorized the storage payment.
 - A ValidationRecord's `settlement` field for AP2 references the CartMandate hash + settlement chain transaction.
 
-AP2 mandate validation per the AP2 specification — Tenzro provides a reference validator at `tenzro_validateMandatePair` RPC.
+AP2 mandates are validated as the AP2 specification defines.
 
 ### 3.2 x402 (Coinbase)
 
@@ -139,7 +139,7 @@ OAN does not pick a winner among payment protocols. Adding a new protocol is edi
 - ERC-4337: Account Abstraction Using Alt Mempool.
 - ERC-7715: Request Permissions From Wallets.
 - ERC-7821: Minimal Batch Executor Interface.
-- IETF. *RFC 9421: HTTP Message Signatures.*
+- IETF. RFC 9421: HTTP Message Signatures.
 - TNIP-001 OAN Resolver.
 - TNIP-003 OAN Mesh.
 - TNIP-005 OAN Validation.

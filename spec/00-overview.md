@@ -50,7 +50,7 @@ The OAN family has three tiers: **substrate** (TNIP-001 through TNIP-006), **com
 
 | ID | Short name | Layer | Status |
 |---|---|---|---|
-| TNIP-012 | Identity | Guardian/agent hierarchy, KYC tiers, MPC custody | Draft |
+| TNIP-012 | Identity | Guardian/agent hierarchy, KYC tiers, hardware-bound custody | Draft |
 | TNIP-013 | Delegation | Spending policies, HITL approval, lifecycle controls | Draft |
 | TNIP-014 | Knowledge | Knowledge graph and social intelligence layer | Draft |
 | TNIP-015 | Marketplace | Intelligence marketplace protocol | Draft |

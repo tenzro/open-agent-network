@@ -19,7 +19,7 @@
 |---|---|---|
 | M1 | **Compute / inference-provider primitive (TNIP-008).** `ProviderCard` at `/.well-known/tn/provider-card.json` with models, capacity, pricing, latency SLAs, regions, attestation modes. Discover gets a `compute` filter block. ValidationRecord gets `work_kind=inference` evidence fields. | New TNIP-008 + amendments to TNIP-004, TNIP-005 |
 | M2 | **Handles primitive (TNIP-007).** DNS / on-chain / federation roots. `also_known_as` and `migrated_from/to` on AgentCard (account migration per ATProto). | New TNIP-007 + amendment to TNIP-001 |
-| M3 | **Subject-redaction verb.** Distinguish *publisher revocation* (TNIP-001 §4.5) from *subject redaction* (data-subject-initiated, propagates against publisher's wishes). Mesh tombstoning + Federation `op=remove` cascade. | Amendments to TNIP-003, TNIP-006 |
+| M3 | **Subject-redaction verb.** Distinguish publisher revocation (TNIP-001 §4.5) from subject redaction (data-subject-initiated, propagates against publisher's wishes). Mesh tombstoning + Federation `op=remove` cascade. | Amendments to TNIP-003, TNIP-006 |
 | M4 | **Selective-disclosure AgentCards** via SD-JWT / BBS+ derived proof. Same `verification_methods` verifies a redacted view. | Amendment to TNIP-001 + new TNIP-010 |
 | M5 | **Query privacy on Discover (Tier 1 = OHTTP, RFC 9458).** `IndexCard.supports_oblivious_query: true`. PIR (Tier 2) deferred. | Amendment to TNIP-004 |
 | M6 | **Audit-log endpoint on AgentCard.** Optional `audit_log: { endpoint, format, retention }` pointing at a Sigstore Rekor / CT-style transparency log. | Amendment to TNIP-001 |

@@ -187,18 +187,18 @@ The reference Tenzro Discover implementation indexes AgentCards, skill manifests
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
-- IETF. *RFC 9180: Hybrid Public Key Encryption (HPKE).*
-- IETF. *RFC 9458: Oblivious HTTP.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
+- IETF. RFC 9180: Hybrid Public Key Encryption (HPKE).
+- IETF. RFC 9458: Oblivious HTTP.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 
 ### 8.2 Informative
 
-- Perplexity. *Perplexity Sonar API documentation.*
-- Exa.ai. *Exa search API.*
-- You.com. *You.com search API.*
-- Linux Foundation. *Model Context Protocol Registry.*
-- Cisco AGNTCY. *Agent Directory.*
-- Smithery, Glama, PulseMCP. *MCP server directories.*
+- Perplexity. Perplexity Sonar API documentation.
+- Exa.ai. Exa search API.
+- You.com. You.com search API.
+- Linux Foundation. Model Context Protocol Registry.
+- Cisco AGNTCY. Agent Directory.
+- Smithery, Glama, PulseMCP. MCP server directories.

@@ -141,7 +141,7 @@ An AgentCard MAY publish bound handles in its `handles[]` array (already present
 ]
 ```
 
-An AgentCard's claimed handles are advisory hints to clients. Authoritative resolution is from a handle root *to* a DID, not from a DID *to* a handle. A handle root that does not have the back-binding to the DID is the source of truth; the AgentCard's claim is a convenience.
+An AgentCard's claimed handles are advisory hints to clients. Authoritative resolution is from a handle root to a DID, not from a DID to a handle. A handle root that does not have the back-binding to the DID is the source of truth; the AgentCard's claim is a convenience.
 
 A client that resolves a handle MUST verify the back-pointer in the AgentCard's `handles[]`. A client that resolves a DID and reads its `handles[]` MUST resolve each claimed handle through its root and confirm the binding before treating it as authoritative.
 
@@ -238,24 +238,24 @@ The reference Tenzro implementation operates an on-chain handle registry as a pr
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
-- IETF. *RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS RRs).*
-- IETF. *RFC 1035: Domain Names — Implementation and Specification.*
-- IETF. *RFC 5891: Internationalized Domain Names in Applications (IDNA): Protocol.*
-- IETF. *RFC 5895: Mapping Characters for Internationalized Domain Names.*
-- IETF. *RFC 6761: Special-Use Domain Names.*
-- Unicode Consortium. *UTS #46: Unicode IDNA Compatibility Processing.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
+- IETF. RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS RRs).
+- IETF. RFC 1035: Domain Names — Implementation and Specification.
+- IETF. RFC 5891: Internationalized Domain Names in Applications (IDNA): Protocol.
+- IETF. RFC 5895: Mapping Characters for Internationalized Domain Names.
+- IETF. RFC 6761: Special-Use Domain Names.
+- Unicode Consortium. UTS #46: Unicode IDNA Compatibility Processing.
 - TNIP-001 OAN Resolver.
 
 ### 8.2 Informative
 
-- Ethereum. *EIP-137: Ethereum Name Service.*
-- Ethereum. *EIP-634: Storage of text records in ENS.*
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29 [VERIFY].
-- AT Protocol. *Handles and DIDs.*
-- Mastodon / W3C ActivityPub. *WebFinger handle resolution.*
-- IETF. *RFC 7033: WebFinger.*
-- Farcaster. *FNames specification.*
-- Lens Protocol. *Handle specification.*
-- Chain Agnostic Standards Alliance. *CAIP-2: Blockchain ID Specification.*
+- Ethereum. EIP-137: Ethereum Name Service.
+- Ethereum. EIP-634: Storage of text records in ENS.
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29 [VERIFY].
+- AT Protocol. Handles and DIDs.
+- Mastodon / W3C ActivityPub. WebFinger handle resolution.
+- IETF. RFC 7033: WebFinger.
+- Farcaster. FNames specification.
+- Lens Protocol. Handle specification.
+- Chain Agnostic Standards Alliance. CAIP-2: Blockchain ID Specification.

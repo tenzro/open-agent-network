@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/memory-record.schema.json",
+  "$id": "https://tenzro.com/spec/wire/memory-record.schema.json",
   "title": "OAN MemoryRecord",
   "description": "Single memory item. Defined by TNIP-009 §4.1. Canonical serialization is JCS (RFC 8785) over the record with the `signature` field removed.",
   "type": "object",

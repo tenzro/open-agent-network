@@ -19,7 +19,7 @@ author:
     ins: Tenzro Foundation Editorial Board
     name: Tenzro Foundation Editorial Board
     organization: Tenzro Foundation
-    email: standards@tenzro.xyz
+    email: standards@tenzro.com
 normative:
   RFC2119:
   RFC8174:
@@ -38,10 +38,10 @@ informative:
     target: https://www.rfc-editor.org/rfc/rfc5891
   TNIP-001:
     title: "OAN Resolver"
-    target: https://tenzro.xyz/spec/01-resolver
+    target: https://github.com/tenzro/open-agent-network/blob/main/spec/01-resolver.md
   TNIP-007:
     title: "OAN Handles"
-    target: https://tenzro.xyz/spec/07-handles
+    target: https://github.com/tenzro/open-agent-network/blob/main/spec/07-handles.md
   EIP-137:
     title: "Ethereum Domain Name Service (ENS)"
     target: https://eips.ethereum.org/EIPS/eip-137

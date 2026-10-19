@@ -11,7 +11,7 @@ Draft. Comments welcome via issues against `tenzro/open-agent-network`. TNIP-022
 
 ## 2. Abstract
 
-TNIP-022 defines how OAN identity (TNIP-012) and delegation (TNIP-013) bind to the x402 HTTP 402 Payment Required protocol for agent-to-service micropayments. The binding specifies (a) the wire mapping from x402 payment requirements to OAN delegation-cap checks, (b) the session-rotation primitive — `SessionRotationProof` records that let an agent rotate its signer key across many short-lived x402 sessions without invalidating its delegation lineage, (c) the signer-side enforcement rule — caps and HITL escalation per TNIP-013 are enforced at the signer (MPC threshold / passkey authenticator / TEE enclave / HSM), not at an upstream HTTP gateway, and (d) the OAN→x402 settlement-binding shape composing with TNIP-018 (Tempo) and TNIP-020 (EVM) settlement records. TNIP-022 is OPTIONAL.
+TNIP-022 defines how OAN identity (TNIP-012) and delegation (TNIP-013) bind to the x402 HTTP 402 Payment Required protocol for agent-to-service micropayments. The binding specifies (a) the wire mapping from x402 payment requirements to OAN delegation-cap checks, (b) the session-rotation primitive — `SessionRotationProof` records that let an agent rotate its signer key across many short-lived x402 sessions without invalidating its delegation lineage, (c) the signer-side enforcement rule — caps and HITL escalation per TNIP-013 are enforced at the signer (passkey authenticator / TEE enclave / HSM), not at an upstream HTTP gateway, and (d) the OAN→x402 settlement-binding shape composing with TNIP-018 (Tempo) and TNIP-020 (EVM) settlement records. TNIP-022 is OPTIONAL.
 
 ## 3. Motivation
 
@@ -43,7 +43,6 @@ A 402 challenge that fails any policy check MUST NOT produce a signature. The ag
 
 The cap check — per-request, rolling-window daily and monthly, asset allowlist, recipient allowlist — MUST occur inside the signing trust boundary. The signing trust boundary is the component that holds the signing material:
 
-- An MPC threshold signer holding shares of the agent's key.
 - A passkey authenticator holding the device-bound credential.
 - A TEE enclave whose attested manifest pins the policy.
 - A hardware security module whose policy slot pins the caps.
@@ -214,7 +213,7 @@ The schemas are normative; this section is illustrative.
 
 **Rotation downgrade.** An attacker, having compromised an `automatic`-rotation session, attempts to extend control by introducing an `automatic` successor after a high-assurance `passkey_reattestation` predecessor. Mitigation: a `SessionRotationProof` whose predecessor session was anchored by `passkey_reattestation`, `guardian_reattestation`, or `tee_reattestation` MUST NOT rotate to an `automatic` successor without a fresh high-assurance re-attestation. A verifier that observes a high-assurance → `automatic` transition without a re-anchoring proof MUST treat the successor session as unbound for reputation purposes. Implementations MUST reject the rotation at the signer (the rotation is non-conformant) rather than only flag it at the verifier.
 
-**Off-chain bypass.** The May-2026 incident category: a TypeScript-layer policy check that the signer can route around. Mitigation: §4.2 makes off-chain policy advisory and binds enforcement to the signing material. The signer's policy slot — MPC threshold policy, passkey credential policy, TEE manifest, HSM policy — is the only authoritative check. An implementation that exposes a "raw sign" path is non-conformant for delegated-agent or autonomous-agent use.
+**Off-chain bypass.** The May-2026 incident category: a TypeScript-layer policy check that the signer can route around. Mitigation: §4.2 makes off-chain policy advisory and binds enforcement to the signing material. The signer's policy slot — passkey credential policy, TEE manifest, HSM policy — is the only authoritative check. An implementation that exposes a "raw sign" path is non-conformant for delegated-agent or autonomous-agent use.
 
 **Successor key custody.** A successor signer pubkey is generated but its private material is not yet under appropriate custody at rotation time. Mitigation: the rotation MUST NOT be signed until the successor signer has acknowledged custody (e.g., a TEE rotation produces a fresh attestation that the verifier checks at chain traversal; a passkey rotation produces a WebAuthn assertion that pins the new credential). The chain integrity check at §4.4 — successor pubkey matches the predecessor entry of the next session — closes the gap structurally.
 
@@ -246,23 +245,23 @@ A `SessionRotationProof` retrieval interface at `/.well-known/tn/session-rotatio
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- CAIP. *CAIP-2: Blockchain ID Specification.*
-- CAIP. *CAIP-19: Asset Type and Asset ID Specification.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- CAIP. CAIP-2: Blockchain ID Specification.
+- CAIP. CAIP-19: Asset Type and Asset ID Specification.
 - TNIP-005 OAN Validation.
 - TNIP-012 OAN Identity.
 - TNIP-013 OAN Delegation.
 - TNIP-016 OAN Reputation.
 - TNIP-018 OAN Tempo Profile.
 - TNIP-020 OAN EVM Profile.
-- *x402 Protocol Specification.*
+- x402 Protocol Specification.
 
 ### 8.2 Informative
 
-- OWASP. *Agentic Security Top 10.* 2026.
+- OWASP. Agentic Security Top 10. 2026.
 - TNIP-001 OAN Resolver.
 - TNIP-019 OAN Canton Profile.
 - TNIP-021 OAN Solana Profile.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

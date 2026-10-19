@@ -11,7 +11,7 @@ Draft. Comments welcome via issues against `tenzro/open-agent-network`.
 
 ## 2. Abstract
 
-OAN Identity specifies the data model, registration semantics, lifecycle, and wire format for identities on the Open Agent Network. The model recognizes three normative classes — **human**, **delegated agent**, and **autonomous agent** — and defines a guardian-binding requirement for autonomous-class identities, a credential-backed KYC tier attestation system, and a cascading revocation rule that propagates across federated registries via TNIP-006. Identities resolve through TNIP-001 (Resolver) and bind to AgentCards. The canonical record lives on the OAN substrate; bindings to EVM (TNIP-020), Solana (TNIP-021), and Canton (TNIP-019) registries are OPTIONAL mirrors. The spec defines wire-level signature requirements (Ed25519 with ML-DSA-65 hybrid) but does not mandate a key-storage architecture; passkey-backed signers, MPC threshold custody, and HSM-backed keys are all conforming implementation choices.
+OAN Identity specifies the data model, registration semantics, lifecycle, and wire format for identities on the Open Agent Network. The model recognizes three normative classes — **human**, **delegated agent**, and **autonomous agent** — and defines a guardian-binding requirement for autonomous-class identities, a credential-backed KYC tier attestation system, and a cascading revocation rule that propagates across federated registries via TNIP-006. Identities resolve through TNIP-001 (Resolver) and bind to AgentCards. The canonical record lives on the OAN substrate; bindings to EVM (TNIP-020), Solana (TNIP-021), and Canton (TNIP-019) registries are OPTIONAL mirrors. The spec defines wire-level signature requirements (Ed25519 with ML-DSA-65 hybrid) but does not mandate a key-storage architecture; passkey-backed signers, hardware-bound keys (TPM 2.0, secure enclaves, HSMs) and TEE-resident signers are all conforming implementation choices.
 
 ## 3. Motivation
 
@@ -107,7 +107,6 @@ A verifier MUST verify both legs of a hybrid signature. Failure of either leg in
 The spec defines wire-level signature requirements only. The key-storage architecture is out of scope. Conforming implementations MAY use:
 
 - a passkey-backed signer with WebAuthn / FIDO caBLE flows;
-- a threshold multi-party computation custody pattern (e.g., FROST 2-of-3);
 - a hardware security module;
 - a TEE-resident signer with attestation;
 - any combination of the above.
@@ -266,10 +265,10 @@ Implementations are encouraged to expose an `IdentityRecord` retrieval interface
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- W3C. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- W3C. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
 - TNIP-001 OAN Resolver.
 - TNIP-006 OAN Federation.
 - TNIP-010 OAN Credentials Profile.
@@ -278,12 +277,12 @@ Implementations are encouraged to expose an `IdentityRecord` retrieval interface
 
 ### 8.2 Informative
 
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29.
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29.
 - TNIP-019 OAN Canton Profile.
 - TNIP-020 OAN EVM Profile.
 - TNIP-021 OAN Solana Profile.
-- Linux Foundation. *Agent-to-Agent Protocol.*
-- Anthropic. *Model Context Protocol Specification.*
-- OWASP. *Agentic Security Top 10.* 2026.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
-- W3C. *Verifiable Credentials Data Model 2.0.*
+- Linux Foundation. Agent-to-Agent Protocol.
+- Anthropic. Model Context Protocol Specification.
+- OWASP. Agentic Security Top 10. 2026.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.
+- W3C. Verifiable Credentials Data Model 2.0.

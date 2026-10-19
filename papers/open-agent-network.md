@@ -73,7 +73,7 @@ The web of 1995 standardized hypertext (HTML), naming (DNS), and transport (HTTP
 
 The analogy is not decorative. The 1990s web shipped without payments and the consequence was thirty years of payment processors taking 3% of every transaction. The agent web of 2026 has a chance to ship with payments as a wire-level property of the protocol — every AgentCard advertises payment endpoints, every Mesh storage receipt embeds the payment proof, every Discover result carries pricing. OAN takes that chance.
 
-OAN does not invent transport. MCP (agent ↔ tools) and A2A (agent ↔ agent) are the transport layers; they are referenced normatively but not redefined. OAN is the *web around them* — the names, the skills, the hosting, the discovery, the trust, the federation.
+OAN does not invent transport. MCP (agent ↔ tools) and A2A (agent ↔ agent) are the transport layers; they are referenced normatively but not redefined. OAN is the web around them — the names, the skills, the hosting, the discovery, the trust, the federation.
 
 ### 2.1 Payments were never wire-level on the human web
 
@@ -123,7 +123,7 @@ Five MUSTs:
 
 **Problem.** Agents need somewhere to put their data. Today that "somewhere" is S3, Pinecone, Postgres-on-RDS, or a vendor's vector database. Decentralized storage primitives exist (Walrus, Filecoin PDP, Arweave, Codex, IPFS) but none are agent-data-specific. None compose with agent identity (ERC-8004 / OAN Resolver), agent payments (AP2 / x402 / MPP), or agent verification (OAN Validation). None have a discovery layer.
 
-**Solution.** OAN Mesh specifies a content-addressed, attested, paid hosting primitive for agent data. A storage node accepts a blob plus an `AttestationRequest` (a signed claim from the publisher: "this blob is associated with DID *X*, has retention horizon *Y*, and is paid for via payment proof *Z*"). The node returns a `MeshReceipt` carrying the blob's content hash, the storage commitment (a signed promise to retain for the requested horizon), the storage proof scheme (proof-of-data-possession via challenge-response, or erasure-coded proof-of-retrievability per Walrus's Red Stuff), and the node's signature. Mesh receipts are first-class objects on Validation (TNIP-005) and indexed by Discover (TNIP-004).
+**Solution.** OAN Mesh specifies a content-addressed, attested, paid hosting primitive for agent data. A storage node accepts a blob plus an `AttestationRequest` (a signed claim from the publisher: "this blob is associated with DID X, has retention horizon Y, and is paid for via payment proof Z"). The node returns a `MeshReceipt` carrying the blob's content hash, the storage commitment (a signed promise to retain for the requested horizon), the storage proof scheme (proof-of-data-possession via challenge-response, or erasure-coded proof-of-retrievability per Walrus's Red Stuff), and the node's signature. Mesh receipts are first-class objects on Validation (TNIP-005) and indexed by Discover (TNIP-004).
 
 Mesh is a spec, not an implementation. An implementation MAY layer Mesh on top of Walrus, Filecoin, Arweave, IPFS+Filecoin, Codex, or a custom substrate, provided the receipt format and proof verification interface conform. The reference implementation (Tenzro Mesh) is RocksDB-backed, content-addressed, erasure-coded across the Tenzro validator set, with proof-of-storage challenges and TNZO-denominated payment.
 
@@ -327,7 +327,7 @@ These are not policy promises. They are protocol invariants: an implementation t
 Most AI safety frameworks (NIST AI RMF, EU AI Act Article 14, OWASP LLM Top 10, OWASP Agentic Top 10) are written as expectations on AI developers and operators. OAN treats a subset of them as protocol-level invariants enforced at the wire:
 
 - **Excessive agency (OWASP Agentic A1).** TNIP-013 Delegation caps an agent's authority at the delegation grant; TNIP-011 Auth attenuates capability chains so no successor may broaden a predecessor's scope. An agent that attempts to act beyond its scope is rejected at the validator, not at audit time.
-- **Goal manipulation / prompt injection (Agentic A2, LLM A1).** TNIP-005 Validation produces ValidationRecords that bind an agent's *work* (input, output, model, parameters) to its *authorization chain* via the TNIP-011 capability proof. A run produced under a manipulated prompt is detectable post-hoc by inspecting the chain.
+- **Goal manipulation / prompt injection (Agentic A2, LLM A1).** TNIP-005 Validation produces ValidationRecords that bind an agent's work (input, output, model, parameters) to its authorization chain via the TNIP-011 capability proof. A run produced under a manipulated prompt is detectable post-hoc by inspecting the chain.
 - **Identity spoofing (Agentic A3).** TNIP-001 resolution requires a DID-bound signature on every AgentCard; TNIP-012 binds machine identities to a guardian; TNIP-007 Handles use SVCB-anchored DNS records so a human-readable name cannot be silently rebound.
 - **Memory tampering (Agentic A6).** TNIP-009 Memory records carry signatures and TNIP-005 ValidationRecords; agent-memory archived to TNIP-003 Mesh is content-addressed (BLAKE3 + SHA-256) so tampering is detectable end-to-end.
 - **Insecure output handling (LLM A2).** TNIP-005 Validation supports TEE attestation, ZK proofs, optimistic challenges, and restaked attestation — relying parties can demand the level of assurance proportional to the consequence of trusting the output.
@@ -337,11 +337,11 @@ Safety properties that depend on model behavior remain the implementer's respons
 
 ### 5.8 Enforceability vs policy-as-PDF
 
-NIST AI RMF, the EU AI Act, ISO/IEC 42001, the OWASP catalogs, and most enterprise AI policies share a structural property: they describe what *should* be true, then rely on audit, attestation, and litigation to detect when it is not. The control surface is human review of after-the-fact evidence.
+NIST AI RMF, the EU AI Act, ISO/IEC 42001, the OWASP catalogs, and most enterprise AI policies share a structural property: they describe what should be true, then rely on audit, attestation, and litigation to detect when it is not. The control surface is human review of after-the-fact evidence.
 
 OAN inverts this where the protocol can. Spending caps in TNIP-013 are enforced at the signing step inside the validator module (ERC-7579 in the reference implementation), not by reading a policy document. Capability attenuation in TNIP-011 is enforced by the verifier walking the UCAN chain, not by a reviewer reading a delegation memo. Validation requirements in TNIP-005 are enforced by the relying party demanding a ValidationRecord at request time, not by an auditor checking logs months later. Revocation in TNIP-012 cascades through the registry the moment the guardian signs the revocation, not when the next audit runs.
 
-The result is not that policy-as-PDF goes away — regulatory frameworks remain, and OAN agents must comply with the jurisdictions they operate in. The result is that the *enforcement surface* shifts from "humans review records after the harm" to "the protocol refuses the action before it happens." That is the same shift TLS made for confidentiality on the web: not "policy says don't sniff," but "the wire format makes sniffing useless."
+The result is not that policy-as-PDF goes away — regulatory frameworks remain, and OAN agents must comply with the jurisdictions they operate in. The result is that the enforcement surface shifts from "humans review records after the harm" to "the protocol refuses the action before it happens." That is the same shift TLS made for confidentiality on the web: not "policy says don't sniff," but "the wire format makes sniffing useless."
 
 ### 5.9 TNZO as unified settlement; secondary protocols as interop layers
 
@@ -354,7 +354,7 @@ The secondary payment protocols OAN profiles — AP2, x402, MPP, ACP — are int
 - **MPP (Stripe + Tempo).** Session-based streaming payments with HTTP 402. OAN profiles MPP for long-lived agent-to-agent sessions (e.g. an inference stream); session lifecycle, credential rotation, and HITL escalation are wired through TNIP-011 capability tokens.
 - **ACP (Visa Tap to Pay for AI Agents, Mastercard Agent Pay, L402, RFC 9421).** Card-network rails extended to agents. OAN profiles ACP so that an agent holding a card credential can settle in fiat against legacy merchants — the agent's authorization chain is captured in TNIP-013, and HITL approval is required for any transaction above the delegation cap.
 
-Every secondary protocol has HITL escalation hooks. The protocol does not assume autonomous spend at any tier; it assumes *defined* spend — autonomous within the bounds set by the human, escalating to the human when the bounds are exceeded. TNZO is the substrate; AP2/x402/MPP/ACP are how the substrate reaches the rest of the world.
+Every secondary protocol has HITL escalation hooks. The protocol does not assume autonomous spend at any tier; it assumes defined spend — autonomous within the bounds set by the human, escalating to the human when the bounds are exceeded. TNZO is the substrate; AP2/x402/MPP/ACP are how the substrate reaches the rest of the world.
 
 ---
 
@@ -408,23 +408,21 @@ The spec is honest about what it is and is not.
 
 **Limitation: substrate is minimal.** OAN does not specify model formats, agent runtimes, prompt formats, or workflow languages. These are the application layer. A protocol that tries to specify them ceases to be a protocol and becomes a platform. The choice to keep the substrate minimal is deliberate.
 
-**Limitation: no consensus on TEE / ZK / optimistic / restaked supremacy.** OAN Validation accepts all four modes and does not pick a winner. This is correct (different work products warrant different modes) but it is also a place where future spec evolution may need to add normative guidance ("for inference work products of payload class *X*, mode *Y* is RECOMMENDED").
+**Limitation: no consensus on TEE / ZK / optimistic / restaked supremacy.** OAN Validation accepts all four modes and does not pick a winner. This is correct (different work products warrant different modes) but it is also a place where future spec evolution may need to add normative guidance ("for inference work products of payload class X, mode Y is RECOMMENDED").
 
 ---
 
 ## 9. Path to first deployment
 
-The trajectory from this paper to working deployments is concrete.
+Each stage begins when the evidence for it exists, not on a calendar.
 
-**Q2 2026.** Foundation standards repository public. The substrate (TNIP-001..006), composition (TNIP-007..011), and identity (TNIP-012..022) tiers published as Draft. Reference implementation (Tenzro Network) covers the substrate end-to-end and the composition and identity tiers via TDIP, Agent Kit, the intelligence marketplace, and the chain-specific bindings. Conformance test suite for TNIP-001 (Resolver) and TNIP-002 (Skills) published.
+**Draft.** The standards repository is public. The substrate (TNIP-001..006), composition (TNIP-007..011) and identity (TNIP-012..022) tiers are published as Draft, and the reference implementation (Tenzro Network) maps onto them as described in `implementations/tenzro.md`.
 
-**Q3 2026.** Second independent implementation (target: Ethereum + ERC-8004 + Walrus) covers TNIP-001, TNIP-002, TNIP-005, and TNIP-020 (EVM Binding). IETF I-D published for TNIP-001 (DNSOP working group) and TNIP-003 (TBD working group). W3C Community Group convened.
+**Second implementation.** An independent implementation, for example on Ethereum with ERC-8004, covers TNIP-001, TNIP-002, TNIP-005 and TNIP-020 (EVM Binding). Internet-Drafts are filed for TNIP-001 and the specifications that need a working group.
 
-**Q4 2026.** Conformance test suite for the substrate. TNIP-001 advances from Draft to Proposed (two independent implementations, conformance evidence). TNIP-002 and TNIP-005 advance to Proposed. First conformance vectors for the identity tier published.
+**Conformance.** A conformance test suite covers the substrate. A specification advances from Draft to Proposed once two independent implementations pass it.
 
-**2027.** First specifications advance to Stable. Foundation-track migration to LF AAIF when criteria met (three independent implementations in production, TNIP-001 Stable, IETF I-D published).
-
-These dates are intentions, not promises. The spec advances on adoption evidence, not calendar.
+**Stable.** Specifications with three independent implementations in production and a published Internet-Draft advance to Stable, and the family can move to a broader foundation track.
 
 ---
 
@@ -482,7 +480,7 @@ The web of 1995 did not ask permission. Neither will the agent web.
 
 | ID | Title | Status |
 |---|---|---|
-| TNIP-012 | Identity — guardian/agent hierarchy, KYC tiers, MPC custody | Draft |
+| TNIP-012 | Identity — guardian/agent hierarchy, KYC tiers, hardware-bound custody | Draft |
 | TNIP-013 | Delegation — spending policies, HITL approval, lifecycle controls | Draft |
 | TNIP-014 | Knowledge — knowledge graph and social intelligence layer | Draft |
 | TNIP-015 | Marketplace — intelligence marketplace protocol | Draft |
@@ -498,14 +496,14 @@ The web of 1995 did not ask permission. Neither will the agent web.
 
 Normative references are listed in each individual specification. The informative references for this paper:
 
-- Berners-Lee, T. *Information Management: A Proposal.* CERN, 1989.
-- Saltzer, J., Reed, D., Clark, D. *End-to-End Arguments in System Design.* ACM TOCS, 1984.
-- W3C DID Working Group. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
+- Berners-Lee, T. Information Management: A Proposal. CERN, 1989.
+- Saltzer, J., Reed, D., Clark, D. End-to-End Arguments in System Design. ACM TOCS, 1984.
+- W3C DID Working Group. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
 - IETF DNSOP. Drafts: ANS (OWASP), DNS-AID (Infoblox), AgentDNS (China Telecom). 2026.
-- Anthropic. *Model Context Protocol Specification.* 2024–2025; donated to Linux Foundation Agentic AI Foundation, Q4 2025.
-- Google. *Agent-to-Agent Protocol.* 2025; donated to Linux Foundation, June 2025.
-- Ethereum. *ERC-8004: Trustless Agents — Identity, Reputation, Validation.* Ethereum mainnet 2026-01-29.
-- Mysten Labs. *Walrus: Decentralized Blob Storage with Red Stuff Erasure Coding.* Sui mainnet 2025-03-25.
-- Filecoin. *Proof-of-Data-Possession (PDP).*
-- IETF. *RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records).*
-- IETF. *RFC 8174 / RFC 2119: Key words for use in RFCs.*
+- Anthropic. Model Context Protocol Specification. 2024–2025; donated to Linux Foundation Agentic AI Foundation, Q4 2025.
+- Google. Agent-to-Agent Protocol. 2025; donated to Linux Foundation, June 2025.
+- Ethereum. ERC-8004: Trustless Agents — Identity, Reputation, Validation. Ethereum mainnet 2026-01-29.
+- Mysten Labs. Walrus: Decentralized Blob Storage with Red Stuff Erasure Coding. Sui mainnet 2025-03-25.
+- Filecoin. Proof-of-Data-Possession (PDP).
+- IETF. RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records).
+- IETF. RFC 8174 / RFC 2119: Key words for use in RFCs.

@@ -11,7 +11,7 @@
 
 ## What this is
 
-The Open Agent Network (TNIP-001..TNIP-022 to date) is a family of specifications for the *agentic web* — the layer of the Internet where autonomous AI agents discover, communicate with, transact with, and verify each other. Where the World Wide Web standardized hypertext (HTML), naming (DNS), and transport (HTTP) so anyone could publish a website, this family standardizes the equivalents for agents:
+The Open Agent Network (TNIP-001..TNIP-022 to date) is a family of specifications for the agentic web — the layer of the Internet where autonomous AI agents discover, communicate with, transact with, and verify each other. Where the World Wide Web standardized hypertext (HTML), naming (DNS), and transport (HTTP) so anyone could publish a website, this family standardizes the equivalents for agents:
 
 | Web (1990s) | Open Agent Network (2026) |
 |---|---|
@@ -28,7 +28,7 @@ The Open Agent Network (TNIP-001..TNIP-022 to date) is a family of specification
 | TLS client certs | **TNIP-010 Credentials** — selective-disclosure VCs |
 | OAuth scopes | **TNIP-011 Auth** — UCAN-based delegated authority |
 
-The standards do not replace [MCP](https://spec.modelcontextprotocol.io/) (Anthropic, donated to the Agentic AI Foundation) or [A2A](https://a2a-protocol.org/) (Google, donated to the Linux Foundation). They complement them. MCP is *transport between an agent and tools*; A2A is *transport between agents*; the Open Agent Network is the *web around them* — naming, discovery, skills, hosting, search, trust.
+The standards do not replace [MCP](https://spec.modelcontextprotocol.io/) (Anthropic, donated to the Agentic AI Foundation) or [A2A](https://a2a-protocol.org/) (Google, donated to the Linux Foundation). They complement them. MCP is transport between an agent and tools; A2A is transport between agents; the Open Agent Network is the web around them — naming, discovery, skills, hosting, search, trust.
 
 ## Specifications
 
@@ -59,7 +59,7 @@ The family is three tiers: substrate (TNIP-001..006), composition (TNIP-007..011
 
 | ID | Title | Status |
 |---|---|---|
-| [TNIP-012](spec/12-identity.md) | Identity — guardian/agent hierarchy, KYC tiers, MPC custody | Draft |
+| [TNIP-012](spec/12-identity.md) | Identity — guardian/agent hierarchy, KYC tiers, hardware-bound custody | Draft |
 | [TNIP-013](spec/13-delegation.md) | Delegation — spending policies, HITL approval, lifecycle controls | Draft |
 | [TNIP-014](spec/14-knowledge.md) | Knowledge — knowledge graph and social intelligence layer | Draft |
 | [TNIP-015](spec/15-marketplace.md) | Marketplace — intelligence marketplace protocol | Draft |
@@ -102,7 +102,7 @@ The web standardized hypertext for humans, but every layer below — payments, i
 - **Not another centralized AI or compute network.** A single-vendor inference API and a single hyperscaler compute network are convenient but reversible only via vendor migration. OAN federates discovery (TNIP-004, TNIP-006), publishes compute capacity from any provider (TNIP-008), and settles in an open unit (TNZO) so that no implementation, including the Foundation's reference, can lock the agentic web.
 - **Accountability and transparency by construction.** Every action carries a signed identity (TNIP-001); every autonomous agent traces back to a guardian (TNIP-012); consequential operations leave a verifiable on-chain trace (TNIP-005, TNIP-013, TNIP-017..022); revocation cascades (TNIP-012, TNIP-013). The audit trail is not a feature you add — it is the wire format.
 - **AI safety as protocol property.** The OWASP Agentic Top 10 and LLM Top 10 (excessive agency, goal manipulation, identity spoofing, memory tampering, sensitive disclosure) become enforcement surfaces in TNIP-013 (delegation scopes), TNIP-011 (UCAN attenuation), TNIP-005 (verifiable validation), TNIP-009 (signed memory provenance), and TNIP-010 (selective disclosure). Safety is enforced at the signing step, not asserted in policy.
-- **Enforceability vs policy-as-PDF.** NIST AI RMF, the EU AI Act, ISO 42001 describe what *should* be true. OAN makes those properties unforgeable: a spending cap is enforced at the ERC-7579 validator when the user-operation is signed (TNIP-013); a UCAN chain is walked by the verifier before honoring delegated authority (TNIP-011); a relying party demanding a ValidationRecord refuses unsigned work (TNIP-005); a revoked credential is unusable everywhere within one federation hop (TNIP-012, TNIP-006). Same shift TLS made: from "policy says don't sniff" to "wire format makes sniffing useless."
+- **Enforceability vs policy-as-PDF.** NIST AI RMF, the EU AI Act, ISO 42001 describe what should be true. OAN makes those properties unforgeable: a spending cap is enforced at the ERC-7579 validator when the user-operation is signed (TNIP-013); a UCAN chain is walked by the verifier before honoring delegated authority (TNIP-011); a relying party demanding a ValidationRecord refuses unsigned work (TNIP-005); a revoked credential is unusable everywhere within one federation hop (TNIP-012, TNIP-006). Same shift TLS made: from "policy says don't sniff" to "wire format makes sniffing useless."
 - **TNZO as the unified settlement unit; AP2/x402/MPP/ACP as interop layers.** Gas, inference, TEE service, storage, skills, tasks, staking, and governance all settle in TNZO on the reference implementation — one unit, one ledger, no fragmentation. AP2 (Google mandates), x402 (Coinbase HTTP-402), MPP (Stripe/Tempo), and ACP (Anthropic) are first-class interop wrappers with TNIP-013 spending-policy enforcement at cart confirmation, session rotation, and per-transaction cap, so a human-in-the-loop escalation is a protocol property of the secondary payment leg rather than a UI convention.
 
 ## Why this family of standards exists
@@ -141,4 +141,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-*"The web didn't ask permission. Neither will the agentic web."*
+"The web didn't ask permission. Neither will the agentic web."

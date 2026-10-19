@@ -236,26 +236,26 @@ The custody program is a small piece of code by design — its invariants are ch
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- ChainAgnostic. *CAIP-2: Blockchain ID Specification.*
-- ChainAgnostic. *CAIP-19: Asset Type and Asset ID Specification.*
-- Solana. *SPL Token-2022 NonTransferable extension.*
-- Solana. *SPL Token-2022 MetadataPointer extension.*
-- Solana. *SPL Token-2022 TokenMetadata extension.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- ChainAgnostic. CAIP-2: Blockchain ID Specification.
+- ChainAgnostic. CAIP-19: Asset Type and Asset ID Specification.
+- Solana. SPL Token-2022 NonTransferable extension.
+- Solana. SPL Token-2022 MetadataPointer extension.
+- Solana. SPL Token-2022 TokenMetadata extension.
 - TNIP-012 OAN Identity.
 - TNIP-013 OAN Delegation.
 - TNIP-017 OAN Settlement (TNZO binding).
 
 ### 8.2 Informative
 
-- Solana. *Cross-Program Invocation (CPI) documentation.*
-- Anchor. *Anchor framework for Solana program development.*
+- Solana. Cross-Program Invocation (CPI) documentation.
+- Anchor. Anchor framework for Solana program development.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 - TNIP-006 OAN Federation.
 - TNIP-019 OAN Canton Profile.
 - TNIP-020 OAN EVM Profile.
-- OWASP. *Agentic Security Top 10.* 2026.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- OWASP. Agentic Security Top 10. 2026.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

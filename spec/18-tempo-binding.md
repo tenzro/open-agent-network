@@ -270,11 +270,11 @@ Conversion-rate sources are out of scope at the protocol layer. Implementations 
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- ChainAgnostic. *CAIP-2: Blockchain ID Specification.*
-- ChainAgnostic. *CAIP-19: Asset Type and Asset ID Specification.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- ChainAgnostic. CAIP-2: Blockchain ID Specification.
+- ChainAgnostic. CAIP-19: Asset Type and Asset ID Specification.
 - TNIP-005 OAN Validation.
 - TNIP-012 OAN Identity.
 - TNIP-013 OAN Delegation.
@@ -282,12 +282,12 @@ Conversion-rate sources are out of scope at the protocol layer. Implementations 
 
 ### 8.2 Informative
 
-- Tempo. *Tempo Network documentation.*
+- Tempo. Tempo Network documentation.
 - TNIP-015 OAN Marketplace.
 - TNIP-019 OAN Canton Binding.
 - TNIP-020 OAN EVM Binding.
 - TNIP-021 OAN Solana Binding.
 - TNIP-022 OAN x402 Binding.
-- Ethereum. *EIP-712: Typed structured data hashing and signing.*
-- OWASP. *Agentic Security Top 10.* 2026.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- Ethereum. EIP-712: Typed structured data hashing and signing.
+- OWASP. Agentic Security Top 10. 2026.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

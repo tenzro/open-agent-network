@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/attestation-request.schema.json",
+  "$id": "https://tenzro.com/spec/wire/attestation-request.schema.json",
   "title": "OAN Mesh AttestationRequest",
   "description": "Signed claim from a publisher submitting a blob to a Mesh node. Defined by TNIP-003 §4.2.",
   "type": "object",

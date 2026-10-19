@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/discover-query.schema.json",
+  "$id": "https://tenzro.com/spec/wire/discover-query.schema.json",
   "title": "OAN Discover Query",
   "description": "A single query against an OAN Discover index. Defined by TNIP-004 §4.2. The query MAY be wrapped in OHTTP (RFC 9458) for query privacy when the IndexCard advertises `supports_oblivious_query: true`.",
   "type": "object",

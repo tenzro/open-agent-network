@@ -168,20 +168,20 @@ The reference Tenzro implementation issues VCs from the `tenzro-identity::Identi
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- W3C. *Verifiable Credentials Data Model 2.0.*
-- W3C. *VC Data Integrity 2.0.*
-- IETF. *draft-ietf-oauth-sd-jwt-vc* [VERIFY revision].
-- W3C. *Bitstring Status List 2021.*
+- IETF. RFC 2119 / RFC 8174.
+- W3C. Verifiable Credentials Data Model 2.0.
+- W3C. VC Data Integrity 2.0.
+- IETF. draft-ietf-oauth-sd-jwt-vc [VERIFY revision].
+- W3C. Bitstring Status List 2021.
 - TNIP-001 OAN Resolver.
 
 ### 8.2 Informative
 
-- OpenID Foundation. *OpenID for Verifiable Credential Issuance (OID4VC).*
-- OpenID Foundation. *OpenID for Verifiable Presentations (OID4VP).*
-- W3C. *VC Bitstring Status List.*
-- IETF. *RFC 8414: OAuth 2.0 Authorization Server Metadata.*
-- ISO/IEC 18013-5. *Mobile driving licence (mDL) data model.* (Reference for mso-mdoc.)
-- IETF. *RFC 9396: OAuth 2.0 Rich Authorization Requests.*
-- EU. *eIDAS 2.0 Regulation.*
-- EU. *Digital Identity Wallet Architecture Reference Framework.*
+- OpenID Foundation. OpenID for Verifiable Credential Issuance (OID4VC).
+- OpenID Foundation. OpenID for Verifiable Presentations (OID4VP).
+- W3C. VC Bitstring Status List.
+- IETF. RFC 8414: OAuth 2.0 Authorization Server Metadata.
+- ISO/IEC 18013-5. Mobile driving licence (mDL) data model. (Reference for mso-mdoc.)
+- IETF. RFC 9396: OAuth 2.0 Rich Authorization Requests.
+- EU. eIDAS 2.0 Regulation.
+- EU. Digital Identity Wallet Architecture Reference Framework.

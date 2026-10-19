@@ -205,19 +205,19 @@ The AgentCard schema is intentionally extensible; implementations MAY add fields
 
 ### 8.1 Normative
 
-- W3C. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- W3C. *did:web Method Specification.*
-- W3C. *did:key Method Specification.*
+- W3C. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- W3C. did:web Method Specification.
+- W3C. did:key Method Specification.
 
 ### 8.2 Informative
 
-- IETF DNSOP. *ANS (Agent Naming Service)* draft. OWASP, 2026.
-- IETF DNSOP. *DNS-AID (DNS for AI Discovery)* draft. Infoblox, 2026.
-- IETF DNSOP. *AgentDNS* draft. China Telecom, 2026.
-- IETF. *RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records).* 2023.
-- Anthropic. *Model Context Protocol Specification.*
-- Linux Foundation. *Agent-to-Agent Protocol.*
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29.
+- IETF DNSOP. ANS (Agent Naming Service) draft. OWASP, 2026.
+- IETF DNSOP. DNS-AID (DNS for AI Discovery) draft. Infoblox, 2026.
+- IETF DNSOP. AgentDNS draft. China Telecom, 2026.
+- IETF. RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records). 2023.
+- Anthropic. Model Context Protocol Specification.
+- Linux Foundation. Agent-to-Agent Protocol.
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29.

@@ -181,12 +181,12 @@ The `TenzroSettlementBinding` shape is invariant across the canonical (TNZO) for
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- ChainAgnostic. *CAIP-2: Blockchain ID Specification.*
-- ChainAgnostic. *CAIP-10: Account ID Specification.*
-- ChainAgnostic. *CAIP-19: Asset Type and Asset ID Specification.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- ChainAgnostic. CAIP-2: Blockchain ID Specification.
+- ChainAgnostic. CAIP-10: Account ID Specification.
+- ChainAgnostic. CAIP-19: Asset Type and Asset ID Specification.
 - TNIP-005 OAN Validation.
 - TNIP-007 OAN Handle Registry.
 - TNIP-012 OAN Identity.

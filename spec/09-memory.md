@@ -205,8 +205,8 @@ The reference Tenzro implementation uses Mesh for body storage and a per-control
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
 - TNIP-001 OAN Resolver.
 - TNIP-003 OAN Mesh.
 - TNIP-005 OAN Validation.
@@ -214,15 +214,15 @@ The reference Tenzro implementation uses Mesh for body storage and a per-control
 
 ### 8.2 Informative
 
-- Letta. *Memory architecture for stateful agents.*
-- MemGPT. *Operating systems for LLMs.*
-- mem0. *Long-term memory for AI agents.*
-- Zep. *Conversational memory layer.*
-- LangChain. *Memory abstractions.*
-- Turbopuffer, LanceDB, Qdrant, Weaviate, Pinecone, Milvus. *Vector databases.*
-- pgvector, sqlite-vec. *Embedded vector indexes.*
-- Qwen3-Embedding, EmbeddingGemma, BGE, GTE. *Embedding models.*
-- IETF. *RFC 8439: ChaCha20 and Poly1305 for IETF Protocols.*
-- W3C. *Verifiable Credentials Data Model 2.0.* (For provenance composition.)
-- EU. *General Data Protection Regulation (Regulation 2016/679).*
-- EU. *AI Act (Regulation 2024/1689).*
+- Letta. Memory architecture for stateful agents.
+- MemGPT. Operating systems for LLMs.
+- mem0. Long-term memory for AI agents.
+- Zep. Conversational memory layer.
+- LangChain. Memory abstractions.
+- Turbopuffer, LanceDB, Qdrant, Weaviate, Pinecone, Milvus. Vector databases.
+- pgvector, sqlite-vec. Embedded vector indexes.
+- Qwen3-Embedding, EmbeddingGemma, BGE, GTE. Embedding models.
+- IETF. RFC 8439: ChaCha20 and Poly1305 for IETF Protocols.
+- W3C. Verifiable Credentials Data Model 2.0. (For provenance composition.)
+- EU. General Data Protection Regulation (Regulation 2016/679).
+- EU. AI Act (Regulation 2024/1689).

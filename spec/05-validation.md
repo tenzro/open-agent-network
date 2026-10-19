@@ -215,27 +215,27 @@ The reference Tenzro implementation supports all four modes via the `tenzro-zk` 
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
-- IETF. *RFC 5280: X.509 v3 PKIX.*
-- CAIP. *CAIP-2: Blockchain ID Specification.*
-- CAIP. *CAIP-19: Asset Type and Asset ID Specification.*
-- CAIP. *CAIP-122: Sign-In With X.*
-- C2PA. *C2PA Technical Specification 2.x.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
+- IETF. RFC 5280: X.509 v3 PKIX.
+- CAIP. CAIP-2: Blockchain ID Specification.
+- CAIP. CAIP-19: Asset Type and Asset ID Specification.
+- CAIP. CAIP-122: Sign-In With X.
+- C2PA. C2PA Technical Specification 2.x.
 - TNIP-001 OAN Resolver.
 - TNIP-003 OAN Mesh.
 - TNIP-008 OAN Compute.
 
 ### 8.2 Informative
 
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29.
-- Intel. *Trust Domain Extensions (TDX) Attestation Specification.*
-- AMD. *Secure Encrypted Virtualization with Secure Nested Paging (SEV-SNP).*
-- AWS. *AWS Nitro Enclaves Attestation.*
-- NVIDIA. *NVIDIA Remote Attestation Service (NRAS).*
-- Plonky3. *Plonky3 Specification.*
-- RISC Zero. *zkVM Specification.*
-- EZKL. *ZK Inference for ML.*
-- Lagrange. *DeepProve.*
-- EigenLayer. *AVS Specification.*
-- Arbitrum. *BoLD Dispute Protocol.*
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29.
+- Intel. Trust Domain Extensions (TDX) Attestation Specification.
+- AMD. Secure Encrypted Virtualization with Secure Nested Paging (SEV-SNP).
+- AWS. AWS Nitro Enclaves Attestation.
+- NVIDIA. NVIDIA Remote Attestation Service (NRAS).
+- Plonky3. Plonky3 Specification.
+- RISC Zero. zkVM Specification.
+- EZKL. ZK Inference for ML.
+- Lagrange. DeepProve.
+- EigenLayer. AVS Specification.
+- Arbitrum. BoLD Dispute Protocol.

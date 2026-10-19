@@ -248,10 +248,10 @@ Pre-aggregation pruning — removing votes that fail `voter_eligibility` or fail
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- W3C. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- W3C. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 - TNIP-006 OAN Federation.
@@ -266,6 +266,6 @@ Pre-aggregation pruning — removing votes that fail `voter_eligibility` or fail
 - TNIP-019 OAN Canton Profile.
 - TNIP-020 OAN EVM Profile.
 - TNIP-021 OAN Solana Profile.
-- OWASP. *Agentic Security Top 10.* 2026.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
-- European Union. *Regulation (EU) 2024/1689 (AI Act), Article 14 (Human oversight).*
+- OWASP. Agentic Security Top 10. 2026.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.
+- European Union. Regulation (EU) 2024/1689 (AI Act), Article 14 (Human oversight).

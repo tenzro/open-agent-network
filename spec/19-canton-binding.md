@@ -222,11 +222,11 @@ Implementations MAY mirror Canton contract state into a relational store for que
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- ChainAgnostic. *CAIP-2: Blockchain ID Specification.*
-- ChainAgnostic. *CAIP-19: Asset Type and Asset ID Specification.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- ChainAgnostic. CAIP-2: Blockchain ID Specification.
+- ChainAgnostic. CAIP-19: Asset Type and Asset ID Specification.
 - TNIP-005 OAN Validation.
 - TNIP-012 OAN Identity.
 - TNIP-013 OAN Delegation.
@@ -234,12 +234,12 @@ Implementations MAY mirror Canton contract state into a relational store for que
 
 ### 8.2 Informative
 
-- Digital Asset. *Canton Network protocol documentation.*
-- Canton Foundation. *CIP-56: Canton Tokenized Asset Standard.*
-- Digital Asset. *DAML 3.x language reference.*
+- Digital Asset. Canton Network protocol documentation.
+- Canton Foundation. CIP-56: Canton Tokenized Asset Standard.
+- Digital Asset. DAML 3.x language reference.
 - TNIP-001 OAN Resolver.
 - TNIP-006 OAN Federation.
 - TNIP-020 OAN EVM Profile.
 - TNIP-021 OAN Solana Profile.
-- OWASP. *Agentic Security Top 10.* 2026.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- OWASP. Agentic Security Top 10. 2026.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

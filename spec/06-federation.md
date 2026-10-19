@@ -103,7 +103,7 @@ OAN distinguishes three removal verbs, each with a different propagation rule:
 
 1. **Publisher revocation** — the original publisher signs a `revocation_evidence` with `initiator=publisher`. Registries observing the revocation MUST propagate via `op=remove`. Subscribers honoring revocation MUST remove from local index.
 
-2. **Subject redaction** — a party who is the *subject* (not publisher) of a record exercises a deletion right (TNIP-003 §4.6, TNIP-009 §4.9). The signed evidence carries `initiator=subject` plus a Verifiable Credential of standing (per TNIP-010). Registries MUST propagate via `op=remove` even though the publisher did not sign the request. Receiving registries MUST evaluate the standing assertion against their `mirror_policy` and applicable law; on accepting, the registry removes the entry and retains the redaction receipt for auditability.
+2. **Subject redaction** — a party who is the subject (not publisher) of a record exercises a deletion right (TNIP-003 §4.6, TNIP-009 §4.9). The signed evidence carries `initiator=subject` plus a Verifiable Credential of standing (per TNIP-010). Registries MUST propagate via `op=remove` even though the publisher did not sign the request. Receiving registries MUST evaluate the standing assertion against their `mirror_policy` and applicable law; on accepting, the registry removes the entry and retains the redaction receipt for auditability.
 
 3. **Regulator takedown** — a regulator-DID signs a takedown with `initiator=regulator`. Receiving registries SHOULD respect takedowns issued by regulators they recognize (per `mirror_policy.recognized_regulators`); registries MAY decline takedowns from unrecognized issuers and MUST publish their decision with a reason code.
 
@@ -176,9 +176,9 @@ The choice of `json-seq` for the feed is per RFC 7464, designed for streaming JS
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 7464: JavaScript Object Notation (JSON) Text Sequences.* 2015.
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 7464: JavaScript Object Notation (JSON) Text Sequences. 2015.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
 - TNIP-001 OAN Resolver.
 - TNIP-002 OAN Skills.
 - TNIP-003 OAN Mesh.
@@ -187,9 +187,9 @@ The choice of `json-seq` for the feed is per RFC 7464, designed for streaming JS
 
 ### 8.2 Informative
 
-- IETF. *RFC 5321: Simple Mail Transfer Protocol.*
-- IETF. *RFC 3977: Network News Transfer Protocol (NNTP).*
-- W3C. *ActivityPub.* (Mastodon federation.)
-- IETF. *RFC 1035: Domain Names — Implementation and Specification.* (DNS federation.)
-- Linux Foundation. *Model Context Protocol Registry.*
-- Cisco AGNTCY. *Agent Directory.*
+- IETF. RFC 5321: Simple Mail Transfer Protocol.
+- IETF. RFC 3977: Network News Transfer Protocol (NNTP).
+- W3C. ActivityPub. (Mastodon federation.)
+- IETF. RFC 1035: Domain Names — Implementation and Specification. (DNS federation.)
+- Linux Foundation. Model Context Protocol Registry.
+- Cisco AGNTCY. Agent Directory.

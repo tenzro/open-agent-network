@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/redacted-agent-card.schema.json",
+  "$id": "https://tenzro.com/spec/wire/redacted-agent-card.schema.json",
   "title": "OAN RedactedAgentCard",
   "description": "Selective-disclosure presentation of an AgentCard. Defined by TNIP-010 §4.3. Verifiable against the original issuer signing key without revealing redacted fields. Two underlying mechanisms: SD-JWT VC and BBS+ derived proofs.",
   "type": "object",

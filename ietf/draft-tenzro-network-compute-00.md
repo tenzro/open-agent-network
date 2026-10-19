@@ -19,7 +19,7 @@ author:
     ins: Tenzro Foundation Editorial Board
     name: Tenzro Foundation Editorial Board
     organization: Tenzro Foundation
-    email: standards@tenzro.xyz
+    email: standards@tenzro.com
 normative:
   RFC2119:
   RFC8174:
@@ -31,13 +31,13 @@ normative:
 informative:
   TNIP-001:
     title: "OAN Resolver"
-    target: https://tenzro.xyz/spec/01-resolver
+    target: https://github.com/tenzro/open-agent-network/blob/main/spec/01-resolver.md
   TNIP-005:
     title: "OAN Validation"
-    target: https://tenzro.xyz/spec/05-validation
+    target: https://github.com/tenzro/open-agent-network/blob/main/spec/05-validation.md
   TNIP-008:
     title: "OAN Compute"
-    target: https://tenzro.xyz/spec/08-compute
+    target: https://github.com/tenzro/open-agent-network/blob/main/spec/08-compute.md
 ---
 
 # Abstract

@@ -23,8 +23,8 @@ cargo build --release --workspace
 
 These are the three primitives a fresh implementer most often needs to verify:
 
-1. *Did I produce a resolvable AgentCard?* → `resolver-cli`
-2. *Did I produce a valid Skill manifest?* → `skills-validator`
-3. *Can my Mesh node respond to a PDP challenge?* → `mesh-prover`
+1. Did I produce a resolvable AgentCard? → `resolver-cli`
+2. Did I produce a valid Skill manifest? → `skills-validator`
+3. Can my Mesh node respond to a PDP challenge? → `mesh-prover`
 
 Reference implementations for TNIP-004 (Discover), TNIP-005 (Validation), TNIP-006 (Federation), and TNIP-007..011 (composition layer) will follow as those specs stabilize.

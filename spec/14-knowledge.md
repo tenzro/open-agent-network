@@ -216,10 +216,10 @@ Implementations are encouraged to expose a claim retrieval interface alongside t
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- W3C. *Decentralized Identifiers (DIDs) v1.0.* W3C Recommendation, 2022.
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- W3C. Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 2022.
 - TNIP-001 OAN Resolver.
 - TNIP-006 OAN Federation.
 - TNIP-010 OAN Credentials Profile.
@@ -231,9 +231,9 @@ Implementations are encouraged to expose a claim retrieval interface alongside t
 - TNIP-015 OAN Marketplaces.
 - TNIP-018 OAN Tempo Binding Profile.
 - TNIP-022 OAN x402 Binding Profile.
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29.
-- Linux Foundation. *Agent-to-Agent Protocol.*
-- Anthropic. *Model Context Protocol Specification.*
-- OWASP. *Agentic Security Top 10.* 2026.
-- W3C. *Verifiable Credentials Data Model 2.0.*
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29.
+- Linux Foundation. Agent-to-Agent Protocol.
+- Anthropic. Model Context Protocol Specification.
+- OWASP. Agentic Security Top 10. 2026.
+- W3C. Verifiable Credentials Data Model 2.0.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/feed-entry.schema.json",
+  "$id": "https://tenzro.com/spec/wire/feed-entry.schema.json",
   "title": "OAN FeedEntry",
   "description": "Append-only-log entry for OAN Federation. Defined by TNIP-006 §4.3. The original publisher's `entry_signature` MUST be preserved byte-for-byte across federation; registries add their own `feed_signature` envelope without altering the entry payload.",
   "type": "object",

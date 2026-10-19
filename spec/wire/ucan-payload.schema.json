@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tenzro.xyz/spec/wire/ucan-payload.schema.json",
+  "$id": "https://tenzro.com/spec/wire/ucan-payload.schema.json",
   "title": "OAN UCAN Payload",
   "description": "JWT payload for UCAN 1.0 tokens used in OAN per TNIP-011. The token is a standard JWT (RFC 7519) signed with Ed25519 (RECOMMENDED) or ES256.",
   "type": "object",

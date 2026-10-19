@@ -15,11 +15,11 @@ OAN EVM Interop Binding specifies how OAN identity (TNIP-012), delegation (TNIP-
 
 ## 3. Motivation
 
-In May 2026 a category of agent-wallet drain incidents made the failure mode explicit. Autonomous agents whose "spending policy" lived in an off-chain TypeScript validation layer were drained by attackers who reached the signing key and submitted UserOperations through paths the off-chain validator never saw. The on-chain EntryPoint accepted every signature the smart account produced because no on-chain rule constrained it. The lesson, named as OWASP Agentic Top 10 risk #1 (Excessive Agency), is operational: policy enforced *outside* the signing path is not enforced.
+In May 2026 a category of agent-wallet drain incidents made the failure mode explicit. Autonomous agents whose "spending policy" lived in an off-chain TypeScript validation layer were drained by attackers who reached the signing key and submitted UserOperations through paths the off-chain validator never saw. The on-chain EntryPoint accepted every signature the smart account produced because no on-chain rule constrained it. The lesson, named as OWASP Agentic Top 10 risk #1 (Excessive Agency), is operational: policy enforced outside the signing path is not enforced.
 
 EVM chains already provide the wire-level fix. ERC-7579 (Minimal Modular Smart Accounts) lets a smart account install validator modules that the ERC-4337 EntryPoint MUST consult before accepting any UserOperation. Moving TNIP-013 caps, allow-lists, and recovery rules into ERC-7579 modules puts enforcement on the signing path itself, where neither the agent's own code nor an attacker who reaches the signing key can bypass it.
 
-TNIP-020 pins this enforcement model so all OAN-compliant EVM custody — passkey-wallets, MPC-wallets, hardware-wallets, TEE-resident signers — shares one auditable surface. The optional ERC-8004 mirror serves a separate purpose: cross-chain discovery, so a relying party encountering a smart-account address on an EVM chain can find its OAN `did:tn:` identity without an out-of-band lookup.
+TNIP-020 pins this enforcement model so all OAN-compliant EVM custody — passkey wallets, hardware wallets, TEE-resident signers — shares one auditable surface. The optional ERC-8004 mirror serves a separate purpose: cross-chain discovery, so a relying party encountering a smart-account address on an EVM chain can find its OAN `did:tn:` identity without an out-of-band lookup.
 
 ## 4. Specification
 
@@ -75,7 +75,7 @@ A smart account that custodies delegated-agent or autonomous-agent authority and
 
 ### 4.5 Off-chain resolver (defense-in-depth)
 
-Implementations MAY operate an off-chain spending-policy resolver — caps tracking, allow-list checks, rolling-window state — at the agent runtime, in payment middleware, or in an MPC signing service. The off-chain resolver produces earlier failures, better error messages, and avoids wasting gas on rejected UserOperations.
+Implementations MAY operate an off-chain spending-policy resolver — caps tracking, allow-list checks, rolling-window state — at the agent runtime, in payment middleware, or in the signing service. The off-chain resolver produces earlier failures, better error messages, and avoids wasting gas on rejected UserOperations.
 
 The off-chain resolver MUST NOT be the only enforcement layer. The following rules govern its interaction with the §4.4 modules:
 
@@ -205,29 +205,29 @@ Implementations are encouraged to expose an `Erc7579ModuleSet` retrieval interfa
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme (JCS).* 2020.
-- IETF. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018.
-- CAIP. *CAIP-2: Blockchain ID Specification.*
-- CAIP. *CAIP-19: Asset Type and Asset ID Specification.*
-- Ethereum. *ERC-4337: Account Abstraction Using Alt Mempool, v0.8.*
-- Ethereum. *ERC-7579: Minimal Modular Smart Accounts.*
+- IETF. RFC 2119 / RFC 8174: Key words for use in RFCs to Indicate Requirement Levels.
+- IETF. RFC 8785: JSON Canonicalization Scheme (JCS). 2020.
+- IETF. RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. 2018.
+- CAIP. CAIP-2: Blockchain ID Specification.
+- CAIP. CAIP-19: Asset Type and Asset ID Specification.
+- Ethereum. ERC-4337: Account Abstraction Using Alt Mempool, v0.8.
+- Ethereum. ERC-7579: Minimal Modular Smart Accounts.
 - TNIP-012 OAN Identity.
 - TNIP-013 OAN Delegation.
 - TNIP-017 OAN Settlement (TNZO binding).
 
 ### 8.2 Informative
 
-- Ethereum. *ERC-8004: Trustless Agents.* Mainnet 2026-01-29.
-- Ethereum. *ERC-1271: Standard Signature Validation Method for Contracts.*
-- Ethereum. *ERC-6900: Modular Smart Contract Accounts and Plugins.*
-- OWASP. *Agentic Security Top 10.* 2026.
-- Safe. *Safe Modular Smart Account architecture.*
-- Biconomy. *Nexus Modular Smart Account.*
-- ZeroDev. *Kernel Smart Account.*
-- Rhinestone. *Module Ecosystem.*
+- Ethereum. ERC-8004: Trustless Agents. Mainnet 2026-01-29.
+- Ethereum. ERC-1271: Standard Signature Validation Method for Contracts.
+- Ethereum. ERC-6900: Modular Smart Contract Accounts and Plugins.
+- OWASP. Agentic Security Top 10. 2026.
+- Safe. Safe Modular Smart Account architecture.
+- Biconomy. Nexus Modular Smart Account.
+- ZeroDev. Kernel Smart Account.
+- Rhinestone. Module Ecosystem.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 - TNIP-019 OAN Canton Profile.
 - TNIP-021 OAN Solana Profile.
-- NIST. *FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA).* 2024.
+- NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA). 2024.

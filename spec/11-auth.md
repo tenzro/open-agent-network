@@ -200,17 +200,17 @@ The reference Tenzro implementation issues UCANs from `tenzro-identity::Identity
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 7519: JSON Web Token (JWT).*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
-- UCAN Working Group. *UCAN 1.0 Specification* [VERIFY current revision].
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 7519: JSON Web Token (JWT).
+- IETF. RFC 8785: JSON Canonicalization Scheme.
+- UCAN Working Group. UCAN 1.0 Specification [VERIFY current revision].
 - TNIP-001 OAN Resolver.
 
 ### 8.2 Informative
 
-- W3C CCG. *Authorization Capabilities for Linked Data (ZCAP-LD).*
-- Solid Project. *WebID-OIDC and capability profiles.*
-- W3C. *Verifiable Credentials Data Model 2.0.*
+- W3C CCG. Authorization Capabilities for Linked Data (ZCAP-LD).
+- Solid Project. WebID-OIDC and capability profiles.
+- W3C. Verifiable Credentials Data Model 2.0.
 - TNIP-010 OAN Credentials Profile.
-- Fission. *UCAN Specification.*
-- Storacha. *UCAN-based delegation.*
+- Fission. UCAN Specification.
+- Storacha. UCAN-based delegation.

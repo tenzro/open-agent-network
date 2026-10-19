@@ -5,7 +5,7 @@ edition = "2021"
 license = "Apache-2.0"
 description = "Reference CLI for resolving DIDs to AgentCards (TNIP-001 OAN Resolver)."
 repository = "https://github.com/tenzro/open-agent-network"
-authors = ["Tenzro Foundation Editorial Board <standards@tenzro.foundation>"]
+authors = ["Tenzro Foundation Editorial Board"]
 publish = false
 
 [dependencies]

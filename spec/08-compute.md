@@ -15,7 +15,7 @@ OAN Compute specifies a wire-level descriptor for inference-and-compute provider
 
 ## 3. Motivation
 
-OAN v0.1 covers naming (TNIP-001), skills (TNIP-002), durable storage (TNIP-003), discovery (TNIP-004), validation (TNIP-005), federation (TNIP-006), and handles (TNIP-007). It does not cover the compute substrate that *runs* agents and serves their inference. A user who asks "find me an inference provider for Llama-3.1-70B at less than $1 per million tokens with TEE attestation in EU-region" cannot express that query in TNIP-004; the IndexCard's `supported_filters` list cannot reach into provider-specific data because no wire format surfaces it.
+OAN v0.1 covers naming (TNIP-001), skills (TNIP-002), durable storage (TNIP-003), discovery (TNIP-004), validation (TNIP-005), federation (TNIP-006), and handles (TNIP-007). It does not cover the compute substrate that runs agents and serves their inference. A user who asks "find me an inference provider for Llama-3.1-70B at less than $1 per million tokens with TEE attestation in EU-region" cannot express that query in TNIP-004; the IndexCard's `supported_filters` list cannot reach into provider-specific data because no wire format surfaces it.
 
 This is the largest single primitive missing from the agent-web standards stack. None of MCP, A2A, ERC-8004, AGNTCY's OASF, Microsoft Open Agentic Web, or LF AAIF specifies a compute-provider directory format. Bittensor has 100+ subnets [VERIFY] but each is a vertical silo with proprietary scoring. io.net, Akash, Render, Aethir each ship proprietary APIs. OpenRouter is centralized.
 
@@ -236,28 +236,28 @@ The reference Tenzro implementation produces ProviderCards via the `tenzro-model
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
 - TNIP-001 OAN Resolver.
 - TNIP-004 OAN Discover.
 - TNIP-005 OAN Validation.
 
 ### 8.2 Informative
 
-- Anthropic. *Model Context Protocol.*
-- Google / LF AAIF. *Agent-to-Agent Protocol.*
-- OpenAI. *OpenAI Chat Completions API.*
-- Bittensor. *Subnet specification.*
-- io.net. *Decentralized GPU compute network.*
-- Akash Network. *Decentralized cloud compute marketplace.*
-- Render Network. *GPU rendering and compute.*
-- Aethir. *Enterprise GPU-as-a-service.*
-- OpenRouter. *Model-routing API.*
-- Together AI, Fireworks, Replicate, Modal, Baseten, RunPod, Lambda, Vast.ai. *Inference providers.*
-- Hugging Face. *Inference Endpoints.*
-- Cloudflare Workers AI. *Edge inference.*
-- AWS Bedrock, Azure AI Foundry, Google Vertex AI. *Hyperscaler inference.*
-- Intel TDX, AMD SEV-SNP, NVIDIA Confidential Computing. *TEE specifications.*
-- EZKL, Lagrange DeepProve, ORA, Modulus. *ZK-of-inference systems.*
-- vLLM, SGLang, Mooncake, LMCache, NVIDIA Dynamo. *Inference-serving infrastructure.*
-- Chain Agnostic Standards Alliance. *CAIP-2 Blockchain ID.*
+- Anthropic. Model Context Protocol.
+- Google / LF AAIF. Agent-to-Agent Protocol.
+- OpenAI. OpenAI Chat Completions API.
+- Bittensor. Subnet specification.
+- io.net. Decentralized GPU compute network.
+- Akash Network. Decentralized cloud compute marketplace.
+- Render Network. GPU rendering and compute.
+- Aethir. Enterprise GPU-as-a-service.
+- OpenRouter. Model-routing API.
+- Together AI, Fireworks, Replicate, Modal, Baseten, RunPod, Lambda, Vast.ai. Inference providers.
+- Hugging Face. Inference Endpoints.
+- Cloudflare Workers AI. Edge inference.
+- AWS Bedrock, Azure AI Foundry, Google Vertex AI. Hyperscaler inference.
+- Intel TDX, AMD SEV-SNP, NVIDIA Confidential Computing. TEE specifications.
+- EZKL, Lagrange DeepProve, ORA, Modulus. ZK-of-inference systems.
+- vLLM, SGLang, Mooncake, LMCache, NVIDIA Dynamo. Inference-serving infrastructure.
+- Chain Agnostic Standards Alliance. CAIP-2 Blockchain ID.

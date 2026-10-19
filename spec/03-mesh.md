@@ -158,16 +158,16 @@ The reference Tenzro implementation uses RocksDB-backed local storage on validat
 
 ### 8.1 Normative
 
-- IETF. *RFC 2119 / RFC 8174.*
-- IETF. *RFC 8785: JSON Canonicalization Scheme.*
+- IETF. RFC 2119 / RFC 8174.
+- IETF. RFC 8785: JSON Canonicalization Scheme.
 - TNIP-001 OAN Resolver.
 - TNIP-005 OAN Validation.
 
 ### 8.2 Informative
 
-- Mysten Labs. *Walrus: Decentralized Blob Storage with Red Stuff Erasure Coding.* Sui mainnet 2025-03-25.
-- Filecoin. *Proof-of-Data-Possession (PDP).*
-- Arweave. *Arweave Yellow Paper.*
-- Codex. *Codex Storage Protocol.*
-- IPFS / Filecoin. *IPFS Whitepaper.*
-- Reed, I.S., Solomon, G. *Polynomial Codes Over Certain Finite Fields.* 1960.
+- Mysten Labs. Walrus: Decentralized Blob Storage with Red Stuff Erasure Coding. Sui mainnet 2025-03-25.
+- Filecoin. Proof-of-Data-Possession (PDP).
+- Arweave. Arweave Yellow Paper.
+- Codex. Codex Storage Protocol.
+- IPFS / Filecoin. IPFS Whitepaper.
+- Reed, I.S., Solomon, G. Polynomial Codes Over Certain Finite Fields. 1960.
