@@ -4,28 +4,38 @@
 
 ## 1. Pointer
 
-The detailed Tenzro mapping lives at `implementations/tenzro.md`. This file is a short integration-oriented summary; the full per-spec mapping is in the implementation document.
+The detailed Tenzro mapping lives at `implementations/tenzro.md`. This file is a short integration-oriented summary; the full per-spec mapping and its conformance gaps are in the implementation document.
 
-## 2. Why Tenzro
+## 2. What Tenzro provides
 
-Tenzro Network is the full-stack reference implementation of OAN. It covers the substrate end-to-end: identity (TDIP, satisfying TNIP-001 and TNIP-012), skills (Agent Kit, TNIP-002), Mesh (storage layer, TNIP-003), Discover (planned, substrate exists, TNIP-004), Validation (TEE + ZK + commitment registry, TNIP-005), and Federation (planned, TNIP-006), and provides the reference binding for the Tenzro tier (TNIP-017) along with native support for the composition layer (TNIP-007..011) and the identity tier (TNIP-012..016, TNIP-022). The remaining bindings (TNIP-018 Tempo, TNIP-019 Canton, TNIP-020 EVM, TNIP-021 Solana) are wired through the bridge and multi-VM subsystems. Tenzro is one valid implementation among many; nothing in the OAN specs privileges Tenzro.
+Tenzro Network is one implementation of OAN; nothing in the OAN specs privileges it. Against TNIP-001 through TNIP-006 it provides:
 
-## 3. Adoption posture
+- **Identity (TNIP-001):** TDIP `did:tenzro:` identities with W3C DID Documents resolved from consensus state. Keys are ML-DSA-65, with an SLH-DSA-SHAKE-192s second key for identity roots; a human's key is derived from a passkey, a machine's is rooted in its TPM 2.0 or Secure Enclave. A delegated agent's authority is its consensus Terms. The node serves a signed A2A Agent Card and a DID Document, not yet an OAN AgentCard.
+- **Skills (TNIP-002):** no skill format in the protocol. OpenClaw skills use `SKILL.md`; applications run in harnesses over the public RPC/MCP/A2A surface, and a generic registry in consensus state carries entries anchored to the harness module that interprets them.
+- **Mesh (TNIP-003):** erasure-coded storage over the iroh data plane with Merkle chunk-sampling possession proofs checked by validators, paid through storage compute claims. No MeshNodeCard or OAN receipts yet.
+- **Discover (TNIP-004):** model, provider and registry listings only; no Discover index.
+- **Validation (TNIP-005):** TEE attestation verification (Intel TDX, AMD SEV-SNP, AWS Nitro, NVIDIA as a composite), ZK attestations recorded in consensus state and read through the `ZK_VERIFY` precompile (statements accepted only when they verify in all three of Tenzro's proof systems), signed inference receipts, and native optimistic verification of inference through `InferenceFault`. No ValidationRecord envelope and no restaked mode.
+- **Federation (TNIP-006):** none.
 
-Tenzro is being upgraded to emit OAN-conformant wire formats alongside its native formats during 2026. The adoption path:
+For the later TNIPs, Tenzro's settlement asset is TNZO on the Tenzro ledger (CAIP-2 `tenzro:<chain_id>`), and its payment surfaces include x402 (wire version 2, with the node's own facilitator), MPP, AP2 mandates (which only narrow an agent's Terms), ACP, UCP and escrow vouchers. The ledger runs EVM execution, with the canonical ERC-8004 registries predeployed at genesis, and serves an SVM token view. This document does not claim conformance to TNIP-007 through TNIP-022; Tenzro has no Canton or Tempo settlement integration.
 
-- **Wave 1 (read-only):** Tenzro publishes AgentCard, MeshNodeCard, IndexCard, and ValidationRecord at OAN-conformant well-known URIs. Clients querying Tenzro see OAN-shaped responses without changes to Tenzro's internal data model.
-- **Wave 2 (federation push):** Tenzro publishes a RegistryManifest and feed endpoint per TNIP-006. Other registries can pull from Tenzro and treat it as a peer in the federation graph.
-- **Wave 3 (federation pull):** Tenzro subscribes to MCP Registry and AGNTCY Agent Directory feeds, mirroring their entries into Tenzro's local index. Tenzro becomes a federation aggregator.
+## 3. Adoption path
+
+The steps that would bring Tenzro to OAN conformance, in order:
+
+- **Read-only publication:** emit an AgentCard, MeshNodeCard and ValidationRecord envelopes at OAN-conformant locations, projected from Tenzro's existing records without changing its internal data model.
+- **Federation push:** publish a RegistryManifest and a feed endpoint per TNIP-006, so other registries can pull from Tenzro.
+- **Federation pull:** subscribe to other registries' feeds and mirror their entries.
+
+None of these steps is implemented today.
 
 ## 4. Minimal conformance set
 
-For a Tenzro deployment to claim OAN conformance, the following must be true:
+For a Tenzro deployment to claim OAN conformance, the following must be true; none is today:
 
-- AgentCards published at `/.well-known/tn/agent-card.json` per TNIP-001 §4.6.
+- AgentCards published at `/.well-known/tn/agent-card.json` per TNIP-001 §4.6, signed under JCS (RFC 8785). Tenzro's A2A Agent Card is already JCS-canonicalized and signed with the machine's ML-DSA-65 key, but follows the A2A schema and describes the node.
 - MeshNodeCard published per TNIP-003 §4.1.
-- ValidationRecords from `ZkCommitmentRegistry` and TEE attestation paths emit OAN-shaped JSON envelopes per TNIP-005 §4.2.
-- The Tenzro AgentCard signature validates under JCS canonicalization per RFC 8785.
+- ValidationRecords emitted as OAN-shaped JSON envelopes per TNIP-005 §4.2 from Tenzro's ZK attestations, TEE verification results and inference receipts.
 
 ## 5. References
 

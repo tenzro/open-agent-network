@@ -2,247 +2,268 @@
 
 **Status:** Informational.
 **Editor:** Tenzro Foundation editorial board.
-**Date:** 2026-05.
+**Date:** 2026-12.
 
 ## 1. Purpose
 
-This document maps Tenzro Network — the full-stack reference implementation — onto each of the six OAN specifications. It is informational, not normative. The OAN specs are the authority. Tenzro is one conformant implementation; others are encouraged.
+This document maps Tenzro Network onto each of the six OAN specifications. It is informational, not normative. The OAN specs are the authority. Tenzro is one implementation; others are encouraged.
 
-The mapping is presented per spec. Each section names the Tenzro subsystem that satisfies the spec, the wire types it produces, the on-chain or off-chain anchor, and any open conformance gaps.
+The mapping is presented per spec. Each section names the Tenzro subsystem that corresponds to the spec, the records it produces, where they are anchored, and the open conformance gaps. Where Tenzro has no counterpart for an OAN object, the section says so rather than describing planned work as present.
 
 ## 2. The Tenzro stack
 
-Tenzro Network is an integrated reference implementation covering identity, payments, hosting, discovery, validation, and federation. Components:
+Tenzro Network is a node and ledger covering identity, payments, storage, model serving, and verification. Components relevant to OAN:
 
-| Layer | Tenzro component | OAN spec satisfied |
+| Layer | Tenzro component | OAN spec |
 |---|---|---|
-| Identity (DIDs, AgentCards, credentials) | `tenzro-identity` (TDIP) | TNIP-001 |
-| Skills (procedural memory packaging) | `tenzro-agent-kit`, OpenClaw skills | TNIP-002 |
-| Hosting (content-addressed, attested storage) | `tenzro-storage` Mesh layer | TNIP-003 |
-| Discovery (conversational, citation-grounded) | Tenzro Discover (planned, on `tenzro-model` registry) | TNIP-004 |
-| Validation (TEE / ZK / optimistic / restaked) | `tenzro-tee`, `tenzro-zk`, `ZkCommitmentRegistry`, `ValidationRegistry` precompile | TNIP-005 |
-| Federation | `tenzro-network` registry mirror (planned) | TNIP-006 |
-| Settlement | `tenzro-settlement`, `tenzro-payments` (MPP / x402 / AP2 / ACP / native) | cross-cutting |
-| Consensus / ledger | `tenzro-consensus` (HotStuff-2), `tenzro-vm` | cross-cutting |
+| Identity (DIDs, DID Documents, agent authority) | `tenzro-identity` (TDIP), agent Terms in `tenzro-vm` | TNIP-001 |
+| Skills and applications | OpenClaw skills (`SKILL.md`); applications run in harnesses over the public RPC/MCP/A2A surface; generic registry entries in consensus state | TNIP-002 |
+| Hosting (content-addressed, proven storage) | `tenzro-storage-provider` over the iroh data plane (`tenzro-iroh`) | TNIP-003 |
+| Discovery | Model, provider and registry listings (`tenzro-model`, generic registry); no Discover index | TNIP-004 |
+| Validation | `tenzro-tee`, `tenzro-zk`, the `TEE_VERIFY` and `ZK_VERIFY` precompiles, signed inference receipts and optimistic inference faults | TNIP-005 |
+| Federation | None | TNIP-006 |
+| Settlement and payments | `tenzro-settlement` (escrow and vouchers), `tenzro-payments` (x402, MPP, AP2, ACP, UCP) | cross-cutting |
+| Consensus and execution | `tenzro-consensus` (TDC), `tenzro-vm` (EVM, SVM token view, native operations) | cross-cutting |
 
-OAN specs do not require a blockchain. Tenzro happens to ship one because the reference implementation also serves as a settlement and validation registry for the agent economy. An OAN-conformant implementation may operate without any chain.
+OAN specs do not require a blockchain. Tenzro ships one because it also serves as a settlement and verification layer. An OAN-conformant implementation may operate without any chain.
+
+Consensus is TDC: a signature-free DAG for ordering, with checkpoint certificates signed by validators' hardware-held post-quantum keys (ML-DSA-65, with an SLH-DSA-SHAKE-192s key on registration and key changes). The node reports `ordered` and `certified` finality; bridges act on `certified`.
+
+Gossip runs over iroh-gossip on the node's iroh endpoint. MCP is served over Streamable HTTP (and over the iroh ALPN `tenzro/mcp`); A2A 1.0 over HTTP JSON-RPC (and over the iroh ALPN `tenzro/a2a`).
+
+Task markets, purchases with dispute panels, training jobs and other applications are not part of the protocol. They run in harnesses (`@tenzrolabs/harness`) over the public RPC/MCP/A2A/SDK surface with no privileged node access.
 
 ## 3. TNIP-001 (Resolver) on Tenzro
 
 ### 3.1 DID method
 
-Tenzro registers `did:tenzro:` (W3C method registration in flight). Tenzro DIDs interoperate with OAN DIDs as follows:
+Tenzro defines `did:tenzro:`; a W3C DID method registration has been filed and is not yet accepted. TDIP DIDs take three forms:
 
-- A Tenzro identity `did:tenzro:human:<uuid>` or `did:tenzro:machine:<controller>:<uuid>` MAY be referenced by OAN agents directly.
-- A Tenzro agent card published at `https://<host>/.well-known/tn/agent-card.json` is an OAN AgentCard; Tenzro additionally publishes `did:tenzro:` resolution metadata on the Tenzro Ledger.
-- For OAN interoperability Tenzro recommends the AgentCard's `id` field carry both the `did:tenzro:` and an equivalent `did:tn:` (or `did:web:`) form for clients that resolve only OAN DID methods.
+- `did:tenzro:human:<id>` — a human, derived from the human's ML-DSA-65 key, which is derived in the browser from a passkey (WebAuthn PRF).
+- `did:tenzro:machine:<id>` — an autonomous machine, derived from its ML-DSA-65 machine key, held by or sealed to its TPM 2.0 or Secure Enclave.
+- `did:tenzro:machine:<root_id>:<id>` — a delegated machine or agent under exactly one root (a human or an autonomous machine).
 
-### 3.2 AgentCard production
+Identity roots (humans and autonomous machines) also hold an SLH-DSA-SHAKE-192s key; registration and key rotations are signed by both keys. A delegated agent holds no key of its own: its authority is its consensus Terms (section 4.3).
 
-`tenzro-identity::TenzroIdentity` projects to the OAN AgentCard via the following mapping:
+OAN agents MAY reference `did:tenzro:` DIDs directly. A client that resolves only OAN DID methods needs an alias form (`did:tn:` or `did:web:`); Tenzro does not issue one today (section 3.5).
+
+### 3.2 What Tenzro publishes today
+
+Tenzro has no OAN AgentCard producer. It publishes three documents that together carry most AgentCard content:
+
+- **W3C DID Document** per identity, from `tenzro_resolveDidDocument` and the DIF Universal Resolver interface at `GET /1.0/identifiers/:did`. The identity's ML-DSA-65 key appears as a `MlDsa65VerificationKey2026` verification method and its SLH-DSA-SHAKE-192s key, when present, as a `SlhDsaShake192sVerificationKey2026` method, in `authentication` and `assertionMethod`. The `service` list is consensus state, changed by an `IdentityServices` transaction approved by the DID's root, so every node returns the same document.
+- **Node DID Document** at `GET /.well-known/did.json` (and `tenzro_nodeDidDocument`): the node's machine DID, keys, iroh endpoint and relays, and its RPC, MCP, A2A and web service URLs.
+- **A2A Agent Card** at `GET /.well-known/agent-card.json` on the A2A server: an A2A 1.0 card for the node, carrying a detached JWS whose payload is the RFC 8785 (JCS) canonical form of the card without its `signatures`, signed with the machine's ML-DSA-65 identity key in its TPM or Secure Enclave. A node that cannot sign answers 503 rather than serving an unsigned card.
+
+### 3.3 AgentCard field mapping
 
 | OAN field | Tenzro source |
 |---|---|
-| `id` | `TenzroIdentity::did` (and aliases) |
-| `version` | `TenzroIdentity::version` (incremented per identity update) |
-| `verification_methods` | `TenzroIdentity::verification_methods` (Ed25519 + Secp256k1 public keys) |
-| `authentication`, `assertion_method`, `key_agreement` | TDIP authentication scope mapped directly |
-| `transports` | Static: MCP at `mcp.<host>`, A2A at `a2a.<host>`; per-agent overrides via TDIP service entries |
-| `payments` | `IdentityPaymentBinder` payment bindings (MPP / x402 / AP2 / ACP / native) |
-| `skills` | Skills registered for this DID via `tenzro-agent-kit` |
-| `mesh_pointers` | `tenzro-storage` blob references owned by this DID |
-| `validation_refs` | Recent ValidationRecords from `ValidationRegistry` precompile filtered by `agent_did` |
-| `signature` | JCS-canonicalized JSON, signed with the agent's authentication key |
+| `did` | The TDIP DID |
+| `version` | No per-identity version counter. The DID's service list is versioned (`tenzro_getDidServices`); key rotations are recorded on the identity |
+| `issued_at`, `expires_at` | No counterpart |
+| `verification_methods` | DID Document `verificationMethod`: ML-DSA-65, plus SLH-DSA-SHAKE-192s for identity roots. A Secp256k1 key may be published as an EVM account key (external format, not an authority) |
+| `authentication` | DID Document `authentication` (the ML-DSA-65 method) |
+| `transports` | DID Document `service` entries; for a node, its node DID Document (MCP at `/mcp`, A2A at `/a2a`, plus the iroh ALPNs) |
+| `payments` | DID Document `service` entries (for example `SettlementEndpoint`); node surfaces: x402 (wire version 2, with the node's own facilitator at `/facilitator/x402`), MPP, ACP checkout at `/acp/checkout_sessions`, UCP at `/.well-known/ucp`, escrow vouchers, and native TNZO transfers |
+| `skills` | No counterpart (section 4) |
+| `mesh_pointers` | No per-DID index; stored objects carry their owner DID in the object descriptor (section 5) |
+| `validation_refs` | No per-DID index (section 7.4) |
+| `also_known_as`, `migrated_from`, `migrated_to` | No counterpart; a key rotation keeps the same DID |
+| `signature` | The A2A card is JCS-canonicalized and signed (ML-DSA-65 JWS); DID Documents are not signed documents, their content is consensus state |
 
-### 3.3 Authoritative resolution
+### 3.4 Authoritative resolution and revocation
 
-For `did:tenzro:` the authoritative source is the Tenzro Ledger's `tenzro-identity` registry, queried via the `tenzro_resolveIdentity` and `tenzro_resolveDidDocument` JSON-RPC methods.
+For `did:tenzro:` the authoritative source is consensus state. Every node holds the identities consensus replicated and resolves any registered DID from its own state through `tenzro_resolveIdentity` and `tenzro_resolveDidDocument`; a DID it does not hold is not registered (JSON-RPC error `-32404`), and there is no upstream resolver to trust. The node's Universal Resolver endpoint serves `did:tenzro` and `did:pdis` only.
 
-For `did:web:`, `did:key:`, and other DID methods carried in an OAN AgentCard, Tenzro defers to the underlying method's resolver per TNIP-001 §4.4.
+Revocation is a `RevokeIdentity` transaction carrying the root's approval; every validator re-verifies it, and a root's revocation also revokes the agents it delegated.
 
-### 3.4 Conformance gaps
+For `did:web:`, `did:key:`, and other DID methods carried in an OAN AgentCard, Tenzro has no resolver; a client defers to the underlying method's resolver per TNIP-001 §4.4.
 
-- AgentCard publication at `/.well-known/tn/agent-card.json` is not yet wired into the desktop app. Currently AgentCards are exposed via JSON-RPC; an HTTP wrapper publishing the well-known location is a small follow-up.
+### 3.5 Conformance gaps
+
+- No OAN AgentCard is produced, and nothing is served at `/.well-known/tn/agent-card.json`. The A2A card at `/.well-known/agent-card.json` describes the node, not an individual agent, and follows the A2A schema.
+- No `version`, `issued_at` or `expires_at` on identity documents.
+- A delegated agent has no key, so it cannot sign a card itself; a card for it would have to be signed by its root or its serving node, which TNIP-001 does not describe.
+- OAN verification methods do not yet name ML-DSA-65 or SLH-DSA key types; Tenzro uses `MlDsa65VerificationKey2026` and `SlhDsaShake192sVerificationKey2026`.
+- No `did:tn:` or `did:web:` alias is issued for Tenzro identities.
 
 ## 4. TNIP-002 (Skills) on Tenzro
 
-### 4.1 Skill format
+### 4.1 What exists
 
-Tenzro `tenzro-agent-kit` reference templates (`crates/tenzro-agent-kit/reference_templates/*.json`) currently use a JSON manifest format. Migration to the OAN SKILL.toml format is mechanical:
+Tenzro has no skill packaging format in the protocol. Two things are close to TNIP-002:
 
-- The `name`, `version`, `description`, `license`, `author` fields map directly.
-- The runtime block (`transports`, `payments`, `modalities`) maps directly.
-- The Tenzro `creator_wallet` and `5%_commission` fields move to an `extensions.tenzro.marketplace` namespace per TNIP-002 §4.8 (vendor extensions).
+- **OpenClaw skills** (for example TenzroClaw) ship as a directory with a `SKILL.md` whose YAML front matter carries `name`, `version`, `author`, `description` and `tags`, plus tool code.
+- **The generic registry** in consensus state holds entries anyone defines and others discover (units of metered work, service types, price cards, applications, harness modules). Each entry has an id, a kind, an owner, versions, the owner's bond, its data, and an anchor: the hash of the harness module that interprets it. The chain never reads an entry's data. `tenzro_listRegistry` lists the standing entries of one kind; `tenzro_getRegistryEntry` reads one entry, at its latest or a named version.
 
 ### 4.2 Skill identity
 
-Tenzro skills addressable as `<author.did>/<skill.name>@<version>` per TNIP-002 §4.4. Content-addressed lookup via `skill.body.hash` resolves through the Mesh layer per TNIP-003.
+An OpenClaw `SKILL.md` maps onto TNIP-002's `name`, `version`, `author` and `description` fields. A registry entry is addressed by its id and version, and its anchor is a content hash. Neither is the TNIP-002 `<author.did>/<skill.name>@<version>` form.
 
 ### 4.3 Loading and execution
 
-`tenzro-agent::AgentRuntime::SpendingPolicy` and TDIP `DelegationScope` together provide the gating TNIP-002 §4.5 requires:
+A delegated agent's authority is its consensus Terms and nothing else: the scope, per-transaction and per-period limits, counterparties, chains, payment protocols, models and expiry its root approved with a `SetAgentTerms` transaction. The serving node checks every tool or skill invocation against the Terms' `allowed_operations` once it knows what the invocation runs (fetching, web search, file access, sandboxed execution, model inference), and refuses anything unlisted. Payments go through `check_agent_payment` over chain state, and the VM's verdict at execution is final. `tenzro_getAgentTerms` reads an agent's Terms, status and spend against each limit.
 
-- `IdentityRegistry::enforce_operation()` checks the protocol-level scope (max_transaction_value, allowed_operations).
-- `SpendingPolicyResolver` checks the runtime ceiling (max_per_transaction, max_daily_spend).
-- A skill that requires capability X but the agent's TDIP delegation scope omits X MUST NOT execute. This matches TNIP-002's MUST.
+There are no node-side spending policies or other authority stores beside the Terms. This satisfies the TNIP-002 §4.5 rule that a skill requiring a capability the agent was not granted MUST NOT execute, for invocations that pass through a Tenzro node.
 
 ### 4.4 Conformance gaps
 
-- The TOML manifest format is not yet emitted by `tenzro-agent-kit`. JSON output is current; TOML is the OAN normative form. A `tenzro skill export --format=oan-toml` command is a small follow-up.
-- The skill body archive format (tar, hashed uncompressed) is not yet enforced. Today Tenzro ships skills as JSON blobs with embedded fields; migration to `tar` archives matches TNIP-002 §4.6.
+- No SKILL.toml manifest is produced or consumed.
+- No skill body archive (tar, hashed uncompressed).
+- No sandbox or runtime-requirements declaration in the TNIP-002 form.
+- Skill identity is not DID-scoped.
 
 ## 5. TNIP-003 (Mesh) on Tenzro
 
-### 5.1 Mesh node implementation
+### 5.1 Storage node implementation
 
-`tenzro-storage` provides RocksDB-backed local storage on validator nodes, erasure-coded with Reed–Solomon `k=4, m=2`. Per TNIP-003 §4.9, this is one valid implementation; nothing in the spec privileges it.
+`tenzro-storage-provider` turns the iroh content-addressed transport into a paid storage service:
+
+- **Redundancy:** systematic Reed-Solomon over GF(2^8), `k` data shards plus `m` parity shards; any `k` of `k + m` reconstruct the object. The store call defaults to `k = 4, m = 2` and the caller may choose others. Plain replication is the `k = 1` case.
+- **Placement:** rendezvous (HRW) hashing, so shards self-select onto independent providers with no coordinator. A buyer may restrict placement to listed jurisdictions or operators; when fewer holders qualify than the scheme needs, fewer copies are made and none outside the constraint.
+- **Possession proofs:** each shard is cut into 1 KiB chunks committed as a Merkle root recorded in the object descriptor. A fresh nonce selects the chunk positions to prove; the provider returns those chunks with Merkle paths, and the verifier checks them against the committed roots without downloading a shard. Validators send these challenges as part of their hourly SLA probes.
+- **Access control:** every object carries an access policy (`public`, `owner_only`, `did_allowlist`, `capability_required`), optionally with encryption at rest under one wrapped data key per authorized DID.
+
+Per TNIP-003 §4.9, this is one valid implementation; nothing in the spec privileges it.
 
 ### 5.2 MeshNodeCard
 
-Tenzro validators publish a MeshNodeCard implicitly via the `tenzro_listProviders` and `tenzro_getProviderStats` RPCs. Explicit `MeshNodeCard` JSON publication at `https://<validator>/.well-known/tn/mesh-node-card.json` is the conformance gap.
+There is no MeshNodeCard. `tenzro_listStorageProviders` lists the providers a node has heard announce storage, with their standing; `tenzro_listProviders` and `tenzro_getProviderStats` cover providers generally. Pricing is a fixed rate per byte-epoch set by the provider, with optional per-class read prices (`hot`, `warm`, `cold`).
 
-### 5.3 AttestationRequest / MeshReceipt
+### 5.3 AttestationRequest and MeshReceipt
 
-Tenzro's settlement and storage flow already produces:
-
-| OAN type | Tenzro source |
+| OAN type | Tenzro counterpart |
 |---|---|
-| `AttestationRequest` | `tenzro-settlement::ChannelOpen` for a content-addressed blob storage channel |
-| `MeshReceipt` | `tenzro-storage::StorageReceipt` (signed by the validator) |
-| Proof scheme `pdp-v1` | Tenzro PDP-v1 challenges run by validators |
-| Proof scheme `por-redstuff-v1` | Not implemented (Walrus integration is the planned path) |
+| `AttestationRequest` | The renter buys a storage compute claim: the provider offers a `ComputeClaim` that commits the object's descriptor digest (SHA-256 of the object descriptor) with collateral and an hourly strike; the renter accepts it, paying into the claim's vault. The claim settles hour by hour on validators' availability verdicts |
+| `MeshReceipt` | `tenzro_getStorageHoldingReceipt` returns a holder's signed receipt for the shards it holds: the object, the shard commitments, the holder's machine DID, operator, declared region and jurisdiction, the placement constraint digest and the time |
+| Proof scheme `pdp-v1` | Tenzro's own chunk-sampling possession proof (section 5.1); not the Filecoin PDP protocol |
+| Proof scheme `por-redstuff-v1` | Not implemented |
 
 ### 5.4 Replication factor
 
-Tenzro replicates blobs across the validator set (currently 4 in testnet: 3 StatefulSet + 1 RPC pod). For mainnet, the `replication_factor=3` minimum will be enforced across independent operator domains.
+The number of copies follows the redundancy scheme the object was stored under. Holders select themselves by rendezvous ranking over current membership and standing, and every hour the storing node re-announces the object's shards so a lost holder is replaced. Tenzro does not verify that holders belong to independent operator domains beyond the operator restriction a buyer may set.
 
 ### 5.5 Conformance gaps
 
-- Explicit MeshNodeCard JSON publication.
-- Walrus-backed proof scheme `por-redstuff-v1`.
-- Cross-operator independence for mainnet `replication_factor` enforcement.
+- No MeshNodeCard publication.
+- No AttestationRequest or MeshReceipt in the OAN wire form; payment is a compute claim, not a payment proof attached to a request.
+- Neither `pdp-v1` (as specified by Filecoin) nor `por-redstuff-v1` is implemented.
+- No enforcement of `replication_factor` across independent operator domains.
 
 ## 6. TNIP-004 (Discover) on Tenzro
 
-### 6.1 Discover index
+### 6.1 What exists
 
-A Tenzro Discover index over the validator set is a planned subsystem. The substrate is in place:
+Tenzro has no Discover index, no DiscoverIndexCard and no natural-language query endpoint. Listing surfaces exist:
 
-- `tenzro-model::ModelRegistry` indexes models per-provider.
-- `tenzro-agent-kit::AgentTemplateRegistry` indexes skill templates.
-- `tenzro-identity::IdentityRegistry` indexes agent identities.
+- `tenzro_listModels`, `tenzro_discoverModels` (free-text, modality and serving-status filters) and `tenzro_listModelEndpoints` over `tenzro-model`'s `ModelRegistry`.
+- `tenzro_listProviders`, with each provider's region, jurisdiction, served models, live load and the kind of hardware holding its identity key.
+- `tenzro_listRegistry` over the generic registry, by kind, unranked.
+- `tenzro_listIdentities` over the identities a node holds.
 
-A unified Discover index card (per TNIP-004 §4.1) and a `query_endpoint` accepting natural-language queries with structured filters is the new component. The intended implementation:
-
-- Embedding model: Qwen3-Embedding 4B with Matryoshka 768/512/256 truncation (Tenzro `TextEmbeddingRuntime` already supports this via `tenzro-model`).
-- Vector backend: Turbopuffer or LanceDB.
-- Hybrid retrieval (BM25 + dense) per TNIP-004 §7 recommendation.
+`tenzro-model` serves text-embedding models (for example Qwen3-Embedding, with Matryoshka truncation for models that support it) through its `TextEmbeddingRuntime`, which a Discover index could use; nothing in Tenzro builds such an index today.
 
 ### 6.2 Verifiability
 
-The `verifiability=merkle` mode requires publishing a corpus root and serving Merkle inclusion proofs. Tenzro's `tenzro-storage` MPT (Merkle Patricia Trie) primitive provides the root computation; serving inclusion proofs at the `query_endpoint` is the conformance gap.
+Tenzro's unified binary state trie gives every block a state root, and `tenzro_getStateProof` serves inclusion and absence proofs against it. This covers data in consensus state (identities, registry entries), not a Discover corpus.
 
 ### 6.3 Conformance gaps
 
-- Discover index implementation (substrate exists, UI/API does not).
-- Corpus-root signing and Merkle proof serving.
+- No Discover index, index card, or query endpoint.
+- No corpus root signing or Merkle proofs for query results.
 
 ## 7. TNIP-005 (Validation) on Tenzro
-
-This is where Tenzro is most complete relative to the spec.
 
 ### 7.1 Validation modes
 
 | OAN mode | Tenzro implementation |
 |---|---|
-| `tee-attested` | `tenzro-tee` with Intel TDX, AMD SEV-SNP, AWS Nitro, NVIDIA GPU CC. Real X.509 chain verification, real ECDSA verification of QE/COSE signatures. |
-| `zk-proven` | `tenzro-zk` Plonky3 STARKs over KoalaBear field. Three AIRs: `inference`, `settlement`, `identity`. Generic verifier dispatch via `verify_proof_envelope`. |
-| `optimistic` | Not yet implemented natively; receipts referencing Arbitrum BoLD are accepted via the bridge layer. |
-| `restaked` | Not yet implemented natively; receipts referencing EigenLayer AVS are accepted via the bridge layer. |
+| `tee-attested` | `tenzro-tee`: Intel TDX (through `dcap-qvl`, with collateral), AMD SEV-SNP (VCEK, ASK, ARK chain, debug refused, VMPL 0), AWS Nitro (COSE_Sign1 ES384 to the pinned root), and NVIDIA GPU confidential computing only as a composite with a verified TDX or SEV-SNP leg. Freshness comes from a verifier-issued single-use nonce (`tenzro_teeAttestationChallenge`, `tenzro_verifyTeeAttestation`), and the hardware-signed report data must equal the expected binding |
+| `zk-proven` | `tenzro-zk`: two circuits, `identity` and `settlement`, each proving `digest == SHA3-256(domain ‖ witness)` with public inputs `[digest, binding]`. Three proof systems from two implementations: `koala-bear-sha256-fri` and `goldilocks-blake3-fri` (Plonky3 STARKs) and `halo2-ipa-pasta` (Halo2). A statement is accepted only when it verifies in every system. There is no inference circuit |
+| `optimistic` | Native for inference at the `optimistic` verification level: a sampled share of answers (governed `inference.optimistic.sample_bps`) is checked on another provider serving the same model (`tenzro_verifyInferenceCommitment` checks a completion's decode commitment; modality calls are re-executed). A failed check is filed as an `InferenceFault` transaction within the governed challenge window (`inference.optimistic.window_ms`); bonded validators check it and attest, and an upheld fault penalizes the provider's compute bond into the insurance pool. The serving node must hold an active compute bond |
+| `restaked` | Not implemented, and receipts from external restaking networks are not accepted |
 
-### 7.2 ValidationRecord production
+### 7.2 Records Tenzro produces
 
-Tenzro produces ValidationRecords through:
+Tenzro has no ValidationRecord type. Its verification evidence takes these forms:
 
-- `ZK_VERIFY` precompile (0x1007) on the EVM consults `ZkCommitmentRegistry` for zk-proven records. Commitment hash exactly matches TNIP-005 §4.4: `SHA-256(circuit_id ‖ proof_bytes ‖ Σ(len_le(pi) ‖ pi))`.
-- `TEE_VERIFY` precompile (0x1006) for tee-attested records.
-- `ValidationRegistry` precompile (0x101c) for general records, byte-compatible with ERC-8004 selectors.
+- **ZK attestations in consensus state.** An `AttestZkProof` transaction carries a proof envelope; every validator runs the verifier during block execution and records the proof's commitment in the storage of the `ZK_VERIFY` precompile at `0x1011`. The proof commitment is `SHA-256(circuit_id ‖ proof_bytes ‖ Σ(len_le(pi) ‖ pi))` with a 4-byte little-endian length per public input, which matches TNIP-005 §4.4. The precompile itself answers `statementSystems(bytes32 statement)`: the number of distinct proof systems with an attested proof of a statement, keyed by a separate, domain-separated statement commitment over the circuit id and public inputs. It never parses a proof. A verdict route in which validators verify off block and attest by stake is defined behind a governance activation epoch.
+- **TEE verification on the EVM.** The `TEE_VERIFY` precompile at `0x1010` verifies a report against a caller-supplied binding at the block timestamp and returns a boolean. It records nothing.
+- **Signed inference receipts.** A serving node signs a receipt with its hardware identity key over the model id and `model_hash`, the engine, the serving `machine_did`, a nonce, the `input_commitment`, the `output_hash`, the billable units, the sampling parameters, and the decode commitment hash when one was produced; at the `tee` level it also carries the attestation report. `tenzro_verifyInferenceReceipt` checks a receipt on its own. These fields map onto TNIP-005 §4.7a `inference_evidence` (`model_id`, `model_hash`, `prompt_hash` ← `input_commitment`, `output_hash`, token counts, `provider_did` ← `machine_did`).
+- **Inference faults** (section 7.1) are consensus records with the receipt, the dispute and the validators' verdict.
+
+The verification endpoints are also served over HTTP (`POST /verify/zk-proof`, `/verify/tee-attestation`, `/verify/inference`, `/verify/settlement`) and as MCP tools.
 
 ### 7.3 Settlement leg
 
-Every Tenzro ValidationRecord carries a settlement leg referencing one of:
+Tenzro's settlement primitives can supply the reference a ValidationRecord's settlement leg needs:
 
-- AP2 cart-mandate hash (Tenzro AP2 validator wired to TDIP DelegationScope).
-- x402 settlement transaction (via Coinbase CDP facilitator).
-- MPP receipt + session ID.
-- Direct on-chain TNZO transfer.
+- An on-chain TNZO transfer or settlement on the Tenzro ledger (CAIP-2 `tenzro:<chain_id>`, `tenzro:13380` on the public testnet).
+- An x402 payment, whose `PAYMENT-RESPONSE.transaction` is the ledger transaction the node saw executed.
+- An MPP receipt and session.
+- An escrow voucher claim (`ClaimEscrow`) or hash-locked claim (`ClaimEscrowPreimage`).
+- An ACP or UCP checkout session completed through the node's facilitator.
 
-This satisfies TNIP-005 §4.7.
+AP2 mandates never grant authority on Tenzro: a mandate can only narrow what the paying agent's consensus Terms already allow. Inference receipts do not embed a settlement reference.
 
-### 7.4 Storage of records
+### 7.4 Where records live
 
-Tenzro stores ValidationRecords in three places concurrently, all permitted by TNIP-005 §4.8:
+- ZK attestations: `ZK_VERIFY` precompile storage, in consensus state and the state root.
+- Inference faults and their verdicts: consensus state.
+- Inference receipts: held by the caller; the node keeps no copy.
+- The canonical ERC-8004 registries (`IdentityRegistry`, `ReputationRegistry`, `ValidationRegistry`) are predeployed EVM contracts at genesis, at the addresses of the upstream reference deployment. The node mirrors machine registrations into `IdentityRegistry`; it writes nothing to `ValidationRegistry`, which any EVM caller may use.
 
-- On-chain `ValidationRegistry` precompile (RocksDB-backed).
-- The `ZkCommitmentRegistry` for zk-proven records (O(1) on-chain lookup).
-- Optionally federated via the planned TNIP-006 federation layer.
+There is no `ValidationRegistry` precompile and no `ZkCommitmentRegistry` component; TNIP-005 §4.8's reference to them is out of date.
 
 ### 7.5 Conformance gaps
 
-- Native `optimistic` mode (challenge windows, dispute resolution coordinator) is not implemented; records of this mode are accepted by the verifier when the evidence is verifiable, but Tenzro is not the arbitration chain.
-- Native `restaked` mode (operator-set tracking, BLS aggregate verification on-chain) is not implemented for Tenzro itself acting as a restaked operator; Tenzro can verify EigenLayer-produced receipts via the bridge.
+- No ValidationRecord envelope (record id, requester DID, work hash, transport refs, validator DID and signature).
+- Tenzro's proof system identifiers (`koala-bear-sha256-fri`, `goldilocks-blake3-fri`, `halo2-ipa-pasta`) are not in TNIP-005's list and would need registering.
+- Optimistic validation is native for inference only; there is no general-purpose dispute protocol for other work kinds, and no public `challenge_endpoint` in the OAN form.
+- No `restaked` mode.
+- Inference receipts carry no settlement reference.
 
 ## 8. TNIP-006 (Federation) on Tenzro
 
 ### 8.1 Status
 
-Federation is the least-built layer in Tenzro. The substrate is in place:
+Tenzro has no federation participant. Nearby substrate:
 
-- `tenzro-network` gossipsub topics include `tenzro/agents`, `tenzro/models`, `tenzro/status`. These are Tenzro-native; an OAN federation feed `tn/federation/1.0.0` is a new topic.
-- Each Tenzro validator already maintains a signed corpus over agents, models, and skills. Producing a `RegistryManifest` is mechanical.
+- iroh-gossip topics such as `tenzro/models`, `tenzro/providers` and `tenzro/status` carry Tenzro-native announcements. An OAN feed would be a new topic or HTTP endpoint.
+- Identities and registry entries are consensus state with a state root, from which a RegistryManifest could be built.
 
-### 8.2 Federation graph
-
-The intended Tenzro federation graph:
-
-- Tenzro validators publish a RegistryManifest describing the corpus (agents + skills + models + validation records).
-- Tenzro federates to the MCP Registry (registry.modelcontextprotocol.io) by translating Tenzro's MCP server registrations into OAN FeedEntry envelopes.
-- Tenzro federates to AGNTCY Agent Directory by translating TDIP identities into AGNTCY DIDs (subset).
-- Tenzro federates to ENS by reading ENS subdomains for agents and treating them as entries to mirror.
-
-### 8.3 Conformance gaps
+### 8.2 Conformance gaps
 
 - RegistryManifest publication.
 - Feed endpoint (`json-seq` per RFC 7464).
-- Pull/push subscriber loops.
-- Bidirectional federation with MCP Registry, AGNTCY, ENS.
+- Pull and push subscriber loops.
+- Federation with the MCP Registry, AGNTCY Agent Directory, or ENS.
 
-This is the largest single gap. It is also the smallest from a code perspective — TNIP-006 §7 estimates 1,500 lines for a reference participant.
+This is the largest gap. TNIP-006 §7 describes a reference participant as a small service.
 
 ## 9. Wire-format adoption
 
-The OAN wire schemas live at `spec/wire/*.schema.json`. Tenzro's adoption strategy:
+The OAN wire schemas live at `spec/wire/*.schema.json`. What each would take on Tenzro:
 
 | Wire type | Adoption |
 |---|---|
-| `agent-card.schema.json` | TDIP identity → AgentCard projector. New, ~300 lines. |
-| `skill-manifest.schema.json` | `tenzro-agent-kit` JSON → SKILL.toml exporter. New, ~400 lines. |
-| `mesh-node-card.schema.json` | `tenzro-storage` provider → MeshNodeCard exporter. New, ~200 lines. |
-| `attestation-request.schema.json` | Already structurally compatible with `tenzro-settlement::ChannelOpen`. Renaming + alignment. |
-| `mesh-receipt.schema.json` | Already structurally compatible with `tenzro-storage::StorageReceipt`. Renaming + alignment. |
-| `index-card.schema.json` | New, with Discover index implementation. |
+| `agent-card.schema.json` | New projector from the TDIP DID Document, Terms and node surfaces to an AgentCard, signed under JCS. |
+| `skill-manifest.schema.json` | New exporter, from `SKILL.md` front matter or registry entries. |
+| `mesh-node-card.schema.json` | New exporter from the storage provider's announcement and pricing. |
+| `attestation-request.schema.json` | No structural counterpart; would wrap a storage compute claim. |
+| `mesh-receipt.schema.json` | Closest counterpart is the storage holding receipt; field alignment needed. |
+| `index-card.schema.json` | New, with a Discover index. |
 | `discover-query.schema.json` / `discover-response.schema.json` | New. |
-| `validation-record.schema.json` | Existing on-chain record → JSON envelope. ~250 lines including evidence dispatch. |
+| `validation-record.schema.json` | New envelope over ZK attestations, TEE verification results, inference receipts and inference faults. |
 | `registry-manifest.schema.json` / `feed-entry.schema.json` | New. |
-
-Total Tenzro adoption work for OAN conformance: estimated 3,000–4,000 lines across exporters and one new federation participant. This is small relative to Tenzro's overall codebase.
 
 ## 10. Coordination between repos
 
 The OAN repository (`tenzro/open-agent-network`) is the spec authority. The Tenzro repository (`tenzro/tenzro-network`) is one implementation.
 
 - The OAN repo MUST NOT reach into Tenzro source. OAN specs are independent.
-- The Tenzro repo MAY ship a `docs/oan-conformance.md` pointer back to the OAN specs. This is informational, not normative for OAN.
+- The Tenzro repo MAY ship a pointer back to the OAN specs. This is informational, not normative for OAN.
 - This file (`implementations/tenzro.md`) is the only place OAN documents Tenzro specifics. Updates to Tenzro that change the mapping update this file.
 
 ## 11. Other implementations
