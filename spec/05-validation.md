@@ -152,7 +152,7 @@ This addresses `gap-analysis-2026-05` M7 (provenance for AI-generated content).
 A ValidationRecord MAY be:
 
 - Persisted on a Validation Registry contract on a public chain (e.g., ERC-8004 Validation Registry on Ethereum mainnet).
-- Persisted on the Tenzro `ZkCommitmentRegistry` or `ValidationRegistry` precompiles.
+- Recorded on Tenzro, as a proof attestation that its `ZK_VERIFY` precompile answers, or in the ERC-8004 Validation Registry contract deployed at its genesis.
 - Persisted in OAN Mesh as a content-addressed blob.
 - Federated across registries via TNIP-006.
 
@@ -209,7 +209,7 @@ The four modes coexist by design. An agent that runs inference inside a TEE and 
 
 Existing on-chain registries (ERC-8004 on Ethereum mainnet) are normative storage targets. A ValidationRecord that lives on ERC-8004 with the OAN envelope as on-chain calldata is a fully-conformant record.
 
-The reference Tenzro implementation supports all four modes via the `tenzro-zk` (Plonky3 KoalaBear), `tenzro-tee` (TDX/SEV-SNP/Nitro/NVIDIA), and on-chain `ValidationRegistry` precompile. Other implementations are encouraged.
+The reference Tenzro implementation provides `zk-proven` (`tenzro-zk`: one statement verified in three proof systems, Plonky3 over KoalaBear and over Goldilocks, and Halo2), `tee-attested` (`tenzro-tee`: TDX, SEV-SNP and Nitro, with NVIDIA GPUs only alongside one of them) and native `optimistic` validation of inference; it does not implement `restaked`. `implementations/tenzro.md` has the details. Other implementations are encouraged.
 
 ## 8. References
 
